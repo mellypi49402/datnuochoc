@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Luyện Đất Nước Học Trung Quốc - 中国国情题库</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans SC cho chữ Hán rõ nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            cn: ['"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            crimson: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    .cn-text {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+      letter-spacing: 0.015em;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white flex items-center justify-center shadow-md font-cn font-bold text-lg">
+          国情
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            Đất Nước Học Trung Quốc <span class="hidden sm:inline font-cn text-red-700 font-semibold ml-1">中国国情</span>
+          </h1>
+          <p class="text-xs text-slate-500">Ngân hàng 84 câu hỏi trắc nghiệm song ngữ Trung - Việt</p>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Mode Toggle: 3 Modes -->
+        <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs sm:text-sm font-medium border border-slate-200">
+          <button id="btn-mode-practice" onclick="setMode('practice')" class="px-2.5 sm:px-3 py-1.5 rounded-lg transition-all bg-white text-red-700 shadow-sm font-semibold">
+            <i class="fa-solid fa-list-check mr-1"></i>Trắc nghiệm
+          </button>
+          <button id="btn-mode-fill" onclick="setMode('fill')" class="px-2.5 sm:px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900">
+            <i class="fa-solid fa-keyboard mr-1"></i>Điền đáp án
+          </button>
+          <button id="btn-mode-exam" onclick="setMode('exam')" class="px-2.5 sm:px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900">
+            <i class="fa-solid fa-stopwatch mr-1"></i>Thi thử
+          </button>
+        </div>
+
+        <!-- Translation Global Toggle -->
+        <button id="btn-toggle-trans" onclick="toggleGlobalTranslation()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100">
+          <i class="fa-solid fa-language text-base"></i>
+          <span id="trans-label">Ẩn dịch Việt</span>
+        </button>
+
+        <!-- Reset Progress -->
+        <button onclick="openResetModal()" title="Xóa tiến độ làm bài" class="p-2 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 border border-slate-200 transition-colors">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Topic Filter Bar -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="topic-pills">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Exam Banner (Visible only in Exam Mode) -->
+    <div id="exam-banner" class="hidden mb-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-amber-400">
+          <i class="fa-solid fa-clock text-lg"></i>
+        </div>
+        <div>
+          <div class="text-xs text-slate-300 uppercase tracking-wider font-semibold">Chế độ Thi thử</div>
+          <div class="text-lg font-bold font-mono" id="exam-timer">00:00</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs sm:text-sm text-slate-300">Đã chọn: <strong id="exam-answered-count" class="text-white">0</strong>/<span id="exam-total-count">84</span></span>
+        <button id="btn-submit-exam" onclick="submitExam()" class="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl shadow transition-all text-sm">
+          <i class="fa-solid fa-paper-plane mr-1.5"></i>Nộp bài
+        </button>
+        <button id="btn-restart-exam" onclick="restartExam()" class="hidden px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold rounded-xl shadow transition-all text-sm">
+          <i class="fa-solid fa-rotate-left mr-1.5"></i>Thi lại
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Results Summary Card (Visible after Exam Submit) -->
+    <div id="exam-result-card" class="hidden mb-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 mb-2">
+            <i class="fa-solid fa-award"></i> Kết quả bài thi thử
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900" id="result-headline">Điểm số: 0 / 10</h2>
+          <p class="text-sm text-slate-500 mt-1" id="result-subtext">Thời gian hoàn thành: 00:00</p>
+        </div>
+        <div class="flex gap-3 w-full md:w-auto">
+          <div class="flex-1 md:w-28 bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-emerald-700 font-medium">Số câu đúng</div>
+            <div class="text-xl font-bold text-emerald-700" id="res-correct">0</div>
+          </div>
+          <div class="flex-1 md:w-28 bg-rose-50 border border-rose-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-rose-700 font-medium">Số câu sai</div>
+            <div class="text-xl font-bold text-rose-700" id="res-wrong">0</div>
+          </div>
+          <div class="flex-1 md:w-28 bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-600 font-medium">Bỏ trống</div>
+            <div class="text-xl font-bold text-slate-700" id="res-blank">0</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Thống kê chi tiết theo từng Chủ đề</h3>
+        <div id="topic-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Topic stats rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left Column: Question Card -->
+      <div class="lg:col-span-8 space-y-4">
+        <div id="question-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 transition-all">
+          <!-- Top Meta Info -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-topic-badge" class="px-3 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-semibold">
+                Chủ đề 1
+              </span>
+              <span id="q-number-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
+                Câu 1 (Đề gốc: Câu 1)
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleSingleTranslation()" class="text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition-colors">
+                <i class="fa-solid fa-eye mr-1"></i>Dịch câu này
+              </button>
+              <button id="btn-speak" onclick="speakQuestion()" title="Nghe phát âm tiếng Trung" class="text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-colors">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Text -->
+          <div class="mb-6">
+            <h2 id="q-text-cn" class="cn-text text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">
+              <!-- Chinese Question -->
+            </h2>
+            <p id="q-text-vi" class="mt-2 text-sm sm:text-base text-slate-600 italic border-l-2 border-amber-400 pl-3">
+              <!-- Vietnamese Translation -->
+            </p>
+          </div>
+
+          <!-- Mode 1 & 3: Options A, B, C, D -->
+          <div id="options-list" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Mode 2: Fill-in-the-blank / Short Essay Area -->
+          <div id="fill-in-area" class="hidden space-y-4">
+            <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-4 sm:p-5">
+              <label for="fill-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                <i class="fa-solid fa-pen-nib text-red-700 mr-1.5"></i>Nhập đáp án tiếng Trung (hoặc Pinyin / từ khóa chính xác):
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="text" id="fill-input" autocomplete="off" spellcheck="false"
+                  placeholder="Gõ chữ Hán vào đây (ví dụ: 青藏高原)..."
+                  class="cn-text flex-1 px-4 py-3 rounded-xl border border-slate-300 bg-white text-lg font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 transition-all">
+                <button id="btn-check-fill" onclick="checkFillAnswer()"
+                  class="px-5 py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-semibold text-sm shadow-xs transition-all flex items-center justify-center gap-2 shrink-0">
+                  <i class="fa-solid fa-check"></i>
+                  <span>Kiểm tra</span>
+                </button>
+              </div>
+
+              <!-- Fill Action Helpers: Hint & Reveal -->
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="toggleFillHint()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
+                    <span>Gợi ý (Pinyin & số chữ)</span>
+                  </button>
+                  <button type="button" onclick="revealFillAnswer()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-key text-slate-500"></i>
+                    <span>Xem đáp án</span>
+                  </button>
+                  <button type="button" onclick="clearFillCurrent()"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-eraser mr-1"></i>Làm lại câu này
+                  </button>
+                </div>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">Nhấn <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600 font-sans">Enter</kbd> để kiểm tra</span>
+              </div>
+
+              <!-- Hint Display Box -->
+              <div id="fill-hint-box" class="hidden mt-3 p-3 rounded-lg bg-white border border-amber-200 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Canonical Answer Card (Shown after checking or revealing) -->
+            <div id="fill-canonical-box" class="hidden rounded-xl border p-4 sm:p-5 transition-all">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Đáp án chuẩn theo tài liệu</div>
+                  <div class="flex flex-wrap items-baseline gap-2.5">
+                    <span id="fill-std-cn" class="cn-text text-xl sm:text-2xl font-bold text-slate-900"></span>
+                    <span id="fill-std-pinyin" class="text-sm font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200"></span>
+                  </div>
+                  <div id="fill-std-vi" class="text-sm text-slate-600 mt-1.5"></div>
+                </div>
+                <button type="button" onclick="speakCanonicalAnswer()" title="Nghe phát âm đáp án chuẩn"
+                  class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-medium shrink-0 shadow-2xs transition-colors">
+                  <i class="fa-solid fa-volume-high mr-1 text-red-700"></i>Nghe đáp án
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation Box -->
+          <div id="explanation-box" class="hidden mt-6 rounded-xl bg-slate-50 border border-slate-200 p-4 sm:p-5">
+            <div class="flex items-start gap-3">
+              <div id="exp-icon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div class="flex-1">
+                <h4 id="exp-title" class="text-sm font-bold text-slate-900">Giải thích chi tiết</h4>
+                <p id="exp-text" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Buttons -->
+          <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-medium text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Câu trước</span>
+            </button>
+
+            <span class="text-xs font-medium text-slate-400" id="q-progress-indicator">1 / 84</span>
+
+            <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+              <span>Câu tiếp theo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Question Navigator & Stats -->
+      <div class="lg:col-span-4 space-y-4">
+        <!-- Quick Tools Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-grid-2 text-red-700"></i>
+              Danh sách câu hỏi
+            </h3>
+            <button id="btn-shuffle" onclick="toggleShuffle()" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-shuffle text-amber-600"></i>
+              <span id="shuffle-label">Trộn ngẫu nhiên</span>
+            </button>
+          </div>
+
+          <!-- Progress Stats Bar -->
+          <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+            <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+              <div class="text-[11px] text-slate-500">Đã làm</div>
+              <div class="text-sm font-bold text-slate-800"><span id="stat-answered">0</span>/<span id="stat-total">84</span></div>
+            </div>
+            <div class="bg-emerald-50/70 rounded-xl p-2 border border-emerald-100">
+              <div class="text-[11px] text-emerald-700">Đúng</div>
+              <div class="text-sm font-bold text-emerald-700" id="stat-correct">0</div>
+            </div>
+            <div class="bg-rose-50/70 rounded-xl p-2 border border-rose-100">
+              <div class="text-[11px] text-rose-700">Sai</div>
+              <div class="text-sm font-bold text-rose-700" id="stat-wrong">0</div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mb-3 pb-3 border-b border-slate-100">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Sai</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Đã chọn (Thi)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block"></span> Chưa làm</span>
+          </div>
+
+          <!-- Navigator Grid -->
+          <div id="navigator-grid" class="grid grid-cols-7 sm:grid-cols-10 lg:grid-cols-7 gap-1.5 max-h-[360px] overflow-y-auto pr-1">
+            <!-- Buttons generated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal (No window.confirm used) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <div class="w-11 h-11 rounded-full bg-red-50 text-red-600 flex items-center justify-center text-lg mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Xóa toàn bộ tiến độ?</h3>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Tất cả lịch sử chọn đáp án và danh sách câu làm sai đã lưu sẽ được đặt lại từ đầu.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+          Hủy bỏ
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors">
+          Đồng ý xóa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // FULL DATABASE: 84 QUESTIONS ACROSS 7 TOPICS + FILL-IN-THE-BLANK METADATA
+    // =========================================================================
+    const TOPICS = [
+      { id: 'all', name: 'Tất cả (84 câu)', short: 'Tất cả' },
+      { id: 1, name: 'Chủ đề 1: Địa lý, Địa hình', short: 'CĐ 1: Địa lý' },
+      { id: 2, name: 'Chủ đề 2: Dân số, Dân tộc, Ngôn ngữ', short: 'CĐ 2: Dân số & NN' },
+      { id: 3, name: 'Chủ đề 3: Lịch sử Trung Quốc', short: 'CĐ 3: Lịch sử' },
+      { id: 4, name: 'Chủ đề 4: Tư tưởng Trung Quốc', short: 'CĐ 4: Tư tưởng' },
+      { id: 5, name: 'Chủ đề 5: Phong tục tập quán', short: 'CĐ 5: Phong tục' },
+      { id: 6, name: 'Chủ đề 6: Văn học', short: 'CĐ 6: Văn học' },
+      { id: 7, name: 'Chủ đề 7: Nghệ thuật', short: 'CĐ 7: Nghệ thuật' },
+      { id: 'wrong', name: 'Ôn tập câu sai', short: 'Câu làm sai' }
+    ];
+
+    // Extra metadata for Fill-in-the-blank mode (pinyin + accepted variants)
+    const FILL_EXTRA = {
+      "1-1": { pinyin: "lùdì liáokuò, dōngbù línhǎi", alts: ["陆地辽阔东部临海", "陆地辽阔", "东部临海", "海陆兼备"] },
+      "1-2": { pinyin: "qīngzàng gāoyuán", alts: ["青藏高原", "青藏", "qingzang gaoyuan", "qingzang"] },
+      "1-3": { pinyin: "chángjiāng", alts: ["长江", "changjiang"] },
+      "1-4": { pinyin: "mǔqīnhé", alts: ["母亲河", "muqinhe"] },
+      "1-5": { pinyin: "gèng wēnnuǎn / wēnnuǎn", alts: ["更温暖", "温暖", "比较温暖", "geng wennuan", "wennuan"] },
+      "1-6": { pinyin: "shífēnzhīyī (1/15)", alts: ["1/15", "十五分之一"] },
+      "1-7": { pinyin: "běijīng shíjiān", alts: ["北京时间", "beijing shijian"] },
+      "1-8": { pinyin: "zì xī xiàng dōng", alts: ["自西向东", "西高东低", "从西向东", "zi xi xiang dong"] },
+      "1-9": { pinyin: "sān gè (三级阶梯)", alts: ["三个", "3个", "三", "3", "三级", "三级阶梯", "sange"] },
+      "1-10": { pinyin: "rénkǒu gèng duō jízhōng zài dōngbù", alts: ["人口更多集中在东部", "集中在东部", "东部人口多", "东部多"] },
+      "1-11": { pinyin: "dìxíng duōzhǒng duōyàng, jǐngguān gè bù xiāngtóng", alts: ["地形多种多样景观各不相同", "地形多种多样", "地形复杂多样"] },
+
+      "2-1": { pinyin: "rénkǒu zhòngduō de guójiā", alts: ["人口众多的国家", "人口众多", "renkou zhongduo"] },
+      "2-2": { pinyin: "wǔshíliù gè (56个)", alts: ["56个", "56", "五十六个", "五十六"] },
+      "2-3": { pinyin: "wǔshíwǔ gè (55个)", alts: ["55个", "55", "五十五个", "五十五"] },
+      "2-4": { pinyin: "zhuàngzú", alts: ["壮族", "壮", "zhuangzu"] },
+      "2-5": { pinyin: "běifānghuà", alts: ["北方话", "北方方言", "beifanghua", "beifang fangyan"] },
+      "2-6": { pinyin: "èrshí shìjì qīshí niándài mò", alts: ["20世纪70年代末", "70年代末", "二十世纪七十年代末", "1979年", "1980年"] },
+      "2-7": { pinyin: "èr líng èr yī nián (2021年)", alts: ["2021年", "2021", "二零二一年"] },
+      "2-8": { pinyin: "rénkǒu lǎolínghuà, chūshēnglǜ xiàjiàng hé rénkǒu fùzēngzhǎng", alts: ["人口老龄化出生率下降和人口负增长", "人口老龄化", "出生率下降", "人口负增长"] },
+      "2-9": { pinyin: "chuántǒng shèhuì gǔlì duō shēngyù de guānniàn", alts: ["传统社会鼓励多生育的观念", "鼓励多生育", "多生育"] },
+      "2-10": { pinyin: "jiǎntǐzì hé fántǐzì", alts: ["简体字和繁体字", "简体字繁体字", "简体和繁体", "jiantizi he fantizi"] },
+      "2-11": { pinyin: "xībù dìqū zìrán tiáojiàn jiào chà", alts: ["因为西部地区自然条件较差地形气候等因素限制了人口分布", "自然条件较差", "自然条件差", "地形气候等因素限制"] },
+      "2-12": { pinyin: "yuè fāngyán — guǎngdōng, xiānggǎng hé àomén", alts: ["粤方言广东香港和澳门", "粤方言", "粤语"] },
+      "2-13": { pinyin: "zhōngguó gè mínzú dōu zhǐ shǐyòng hànzì, bù cúnzài qítā mínzú wénzì", alts: ["中国各民族都只使用汉字不存在其他民族文字", "只使用汉字", "不存在其他民族文字"] },
+
+      "3-2": { pinyin: "jiǎgǔwén", alts: ["甲骨文", "jiaguwen"] },
+      "3-3": { pinyin: "xuèyuán guānxì", alts: ["血缘关系", "血缘", "xueyuan guanxi"] },
+      "3-4": { pinyin: "bàchù bǎijiā, dúzūn rúshù", alts: ["罢黜百家独尊儒术", "罢黜百家", "独尊儒术", "bachu baijia duzun rushu"] },
+      "3-5": { pinyin: "1840 nián yāpiàn zhànzhēng", alts: ["1840年鸦片战争", "鸦片战争", "第一次鸦片战争", "yapian zhanzheng"] },
+      "3-6": { pinyin: "bàn zhímíndì bàn fēngjiàn shèhuì", alts: ["半殖民地半封建社会", "半殖民地半封建", "ban zhimindi ban fengjian shehui"] },
+      "3-7": { pinyin: "《Nánjīng Tiáoyuē》", alts: ["南京条约", "《南京条约》", "nanjing tiaoyue"] },
+      "3-8": { pinyin: "1911 nián", alts: ["1911年", "1911", "一九一一年"] },
+      "3-9": { pinyin: "1949 nián 10 yuè 1 rì", alts: ["1949年10月1日", "1949年10月1号", "一九四九年十月一日"] },
+      "3-10": { pinyin: "yǐ jīngjì jiànshè wéi zhōngxīn; jiānchí sì xiàng jīběn yuánzé, jiānchí gǎigé kāifàng", alts: ["以经济建设为中心坚持四项基本原则坚持改革开放", "以经济建设为中心", "四项基本原则", "改革开放"] },
+      "3-11": { pinyin: "yī gè guójiā, liǎng zhǒng zhìdù (一国两制)", alts: ["一个国家两种制度", "一国两制", "yiguo liangzhi"] },
+      "3-12": { pinyin: "1953 nián", alts: ["1953年", "1953", "一九五三年"] },
+      "3-13": { pinyin: "sūlián", alts: ["苏联", "sulian"] },
+      "3-14": { pinyin: "1966 nián", alts: ["1966年", "1966", "一九六六年"] },
+      "3-15": { pinyin: "gǎigé kāifàng", alts: ["改革开放", "gaige kaifang"] },
+      "3-16": { pinyin: "2001 nián", alts: ["2001年", "2001", "二零零一年"] },
+
+      "4-1": { pinyin: "“rén” hé “lǐ”", alts: ["仁和礼", "仁礼", "仁、礼", "ren he li"] },
+      "4-2": { pinyin: "Mèngzǐ", alts: ["孟子", "mengzi"] },
+      "4-3": { pinyin: "“wúwéi ér zhì” yǔ “shùnyìng zìrán (dào fǎ zìrán)”", alts: ["无为而治与顺应自然", "无为而治", "道法自然", "顺应自然", "无为而治道法自然"] },
+      "4-4": { pinyin: "Lǎozǐ — 《Dàodé Jīng》", alts: ["老子道德经", "老子《道德经》", "老子", "道德经", "《道德经》"] },
+      "4-5": { pinyin: "“wù jí bì fǎn”", alts: ["物极必反", "wu ji bi fan"] },
+      "4-6": { pinyin: "bù lì wénzì, jiàowài biéchuán; zhízhǐ rénxīn, jiànxìng chéngfó", alts: ["不立文字教外别传直指人心见性成佛", "不立文字教外别传", "直指人心见性成佛"] },
+      "4-7": { pinyin: "Kǒngzǐ", alts: ["孔子", "孔丘", "kongzi"] },
+      "4-8": { pinyin: "yǒu xuéwèn de rén", alts: ["有学问的人", "有学问", "学者", "you xuewen de ren"] },
+      "4-9": { pinyin: "Pútí Dámó", alts: ["菩提达摩", "达摩", "puti damo", "damo"] },
+      "4-10": { pinyin: "wúwéi ér zhì", alts: ["无为而治", "wuwei er zhi"] },
+
+      "5-2": { pinyin: "tàqīng", alts: ["踏青", "taqing"] },
+      "5-3": { pinyin: "Qū Yuán", alts: ["屈原", "quyuan", "qu yuan"] },
+      "5-4": { pinyin: "chōngzǒu zāibìng, qífú", alts: ["冲走灾病祈福", "冲走灾病", "祈福", "消灾祈福"] },
+      "5-5": { pinyin: "Chuāncài, Lǔcài, Yuècài, Sūcài", alts: ["川菜鲁菜粤菜苏菜", "鲁菜川菜粤菜苏菜", "川鲁粤苏", "鲁川粤苏"] },
+      "5-6": { pinyin: "zǐshāhú", alts: ["紫砂壶", "紫砂", "zishahu"] },
+      "5-7": { pinyin: "húzuǐ bùnéng zhèng duì tārén", alts: ["壶嘴不能正对他人", "壶嘴不对人", "壶嘴不能对着人", "不能正对他人"] },
+      "5-8": { pinyin: "zìjǐ de jiǔbēi yào dī yú duìfāng", alts: ["自己的酒杯要低于对方", "酒杯低于对方", "低于对方", "杯子低于对方"] },
+      "5-9": { pinyin: "zhuāzhōu", alts: ["抓周", "zhuazhou"] },
+      "5-10": { pinyin: "shuāngxǐ línmén, dàjí dàlì", alts: ["双喜临门大吉大利", "双喜临门", "大吉大利"] },
+      "5-11": { pinyin: "jiǎozi", alts: ["饺子", "jiaozi"] },
+      "5-12": { pinyin: "zhēngyuè shíwǔ", alts: ["正月十五", "农历正月十五", "一月十五", "1月15日", "zhengyue shiwu"] },
+      "5-13": { pinyin: "shǎng huādēng, cāi dēngmí", alts: ["赏花灯猜灯谜", "赏花灯", "猜灯谜", "看花灯猜灯谜"] },
+      "5-14": { pinyin: "málà", alts: ["麻辣", "mala"] },
+      "5-15": { pinyin: "kǒuwèi qīngdàn, jiǎngjiu xiānnèn", alts: ["口味清淡讲究鲜嫩", "清淡鲜嫩", "口味清淡", "清淡"] },
+
+      "6-1": { pinyin: "shīgē", alts: ["诗歌", "诗", "shige"] },
+      "6-2": { pinyin: "305 piān", alts: ["305篇", "305", "三百零五篇", "三百零五"] },
+      "6-3": { pinyin: "fēng, yǎ, sòng", alts: ["风雅颂", "风、雅、颂", "feng ya song"] },
+      "6-4": { pinyin: "Lǐ Bái", alts: ["李白", "libai", "li bai"] },
+      "6-5": { pinyin: "Dù Fǔ", alts: ["杜甫", "dufu", "du fu"] },
+      "6-6": { pinyin: "bù zhòng yāyùn, bù zhòng pái'ǒu", alts: ["不重押韵不重排偶", "不重押韵", "不重排偶"] },
+      "6-7": { pinyin: "Sīmǎ Qiān", alts: ["司马迁", "sima qian"] },
+      "6-8": { pinyin: "Wú Chéng'ēn", alts: ["吴承恩", "wu chengen"] },
+      "6-10": { pinyin: "Zhōngguó dì-yī bù shīgē zǒngjí", alts: ["中国第一部诗歌总集", "第一部诗歌总集", "诗歌总集"] },
+      "6-11": { pinyin: "Zhōngguó dì-yī shǒu chángpiān xùshìshī", alts: ["中国第一首长篇叙事诗", "第一首长篇叙事诗", "长篇叙事诗"] },
+
+      "7-1": { pinyin: "Wáng Xīzhī", alts: ["王羲之", "wang xizhi"] },
+      "7-2": { pinyin: "Dūnhuáng Mògāokū", alts: ["敦煌莫高窟", "莫高窟", "敦煌", "dunhuang mogaoku"] },
+      "7-3": { pinyin: "rénwùhuà, shānshuǐhuà, huāniǎohuà", alts: ["人物画山水画花鸟画", "人物山水花鸟", "人物画、山水画、花鸟画"] },
+      "7-4": { pinyin: "Zhōngyuán yīnyuè, sìyù yīnyuè, wàiguó yīnyuè", alts: ["中原音乐四域音乐外国音乐", "中原音乐、四域音乐、外国音乐"] },
+      "7-5": { pinyin: "Běijīng Gùgōng", alts: ["北京故宫", "故宫", "紫禁城", "beijing gugong", "gugong"] },
+      "7-6": { pinyin: "sìhéyuàn", alts: ["四合院", "siheyuan"] },
+      "7-7": { pinyin: "tǔwéizi", alts: ["土围子", "tuweizi"] },
+      "7-8": { pinyin: "Tiāntán", alts: ["天坛", "北京天坛", "tiantan"] },
+      "7-10": { pinyin: "mùcái", alts: ["木材", "木头", "木结构", "mucai"] },
+      "7-11": { pinyin: "zhǐ, mò, bǐ, yàn", alts: ["纸墨笔砚", "纸、墨、笔、砚", "笔墨纸砚", "zhi mo bi yan"] },
+      "7-12": { pinyin: "2006 nián", alts: ["2006年", "2006", "二零零六年"] }
+    };
+
+    const QUESTIONS = [
+      // ==================== CHỦ ĐỀ 1 (11 CÂU: 1 - 11) ====================
+      {
+        id: "1-1", topic: 1, origNum: 1,
+        qCn: "中国地理位置的突出特点是什么？",
+        qVi: "Đặc điểm nổi bật về vị trí địa lý của Trung Quốc là gì?",
+        options: [
+          { key: "A", cn: "没有海岸线", vi: "Không có đường bờ biển" },
+          { key: "B", cn: "陆地辽阔，东部临海", vi: "Đất liền rộng lớn, phía đông giáp biển" },
+          { key: "C", cn: "只同一个国家接壤", vi: "Chỉ tiếp giáp với một quốc gia duy nhất" },
+          { key: "D", cn: "完全位于内陆", vi: "Hoàn toàn nằm sâu trong nội địa" }
+        ],
+        ans: "B",
+        exp: "Trung Quốc nằm ở phía đông châu Á, bờ tây Thái Bình Dương, vừa có lãnh thổ lục địa rộng lớn (9,6 triệu km²), vừa có đường bờ biển dài ở phía đông (hải lục kiêm bị)."
+      },
+      {
+        id: "1-2", topic: 1, origNum: 2,
+        qCn: "被称为“世界屋脊”的是哪个高原？",
+        qVi: "Cao nguyên nào được mệnh danh là “Nóc nhà thế giới”?",
+        options: [
+          { key: "A", cn: "黄土高原", vi: "Cao nguyên Hoàng Thổ" },
+          { key: "B", cn: "云贵高原", vi: "Cao nguyên Vân Quý" },
+          { key: "C", cn: "内蒙古高原", vi: "Cao nguyên Nội Mông Cổ" },
+          { key: "D", cn: "青藏高原", vi: "Cao nguyên Thanh Tạng" }
+        ],
+        ans: "D",
+        exp: "Cao nguyên Thanh Tạng (青藏高原) có độ cao trung bình trên 4.000m so với mực nước biển, là cao nguyên cao nhất thế giới nên được gọi là “Nóc nhà thế giới” (世界屋脊)."
+      },
+      {
+        id: "1-3", topic: 1, origNum: 3,
+        qCn: "中国最长的河是哪一条？",
+        qVi: "Con sông dài nhất Trung Quốc là sông nào?",
+        options: [
+          { key: "A", cn: "珠江", vi: "Sông Châu Giang" },
+          { key: "B", cn: "长江", vi: "Sông Trường Giang" },
+          { key: "C", cn: "黑龙江", vi: "Sông Hắc Long Giang" },
+          { key: "D", cn: "黄河", vi: "Sông Hoàng Hà" }
+        ],
+        ans: "B",
+        exp: "Trường Giang (长江) dài khoảng 6.300 km, là con sông dài nhất Trung Quốc và dài thứ ba trên thế giới."
+      },
+      {
+        id: "1-4", topic: 1, origNum: 4,
+        qCn: "黄河被称为什么？",
+        qVi: "Sông Hoàng Hà được gọi là gì?",
+        options: [
+          { key: "A", cn: "红河", vi: "Sông Hồng" },
+          { key: "B", cn: "母亲河", vi: "Sông Mẹ" },
+          { key: "C", cn: "玉河", vi: "Sông Ngọc" },
+          { key: "D", cn: "冰河", vi: "Sông Băng" }
+        ],
+        ans: "B",
+        exp: "Lưu vực sông Hoàng Hà là cái nôi quan trọng bậc nhất của nền văn minh Trung Hoa, vì vậy được người Trung Quốc tôn vinh là “Sông Mẹ” (母亲河)."
+      },
+      {
+        id: "1-5", topic: 1, origNum: 5,
+        qCn: "与北方相比，中国南方的气温总体上有什么特点？",
+        qVi: "So với miền Bắc, nhiệt độ miền Nam Trung Quốc nhìn chung có đặc điểm gì?",
+        options: [
+          { key: "A", cn: "全年更冷", vi: "Lạnh hơn quanh năm" },
+          { key: "B", cn: "没有差别", vi: "Không có sự khác biệt" },
+          { key: "C", cn: "终年有冰雪", vi: "Quanh năm có băng tuyết" },
+          { key: "D", cn: "更温暖", vi: "Ấm áp hơn" }
+        ],
+        ans: "D",
+        exp: "Do vĩ độ thấp hơn nên khí hậu miền Nam Trung Quốc nhìn chung ấm áp hơn rõ rệt so với miền Bắc, đặc biệt là vào mùa đông."
+      },
+      {
+        id: "1-6", topic: 1, origNum: 6,
+        qCn: "中国的陆地面积约占世界陆地总面积的多少？",
+        qVi: "Diện tích đất liền của Trung Quốc chiếm khoảng bao nhiêu tổng diện tích đất liền thế giới?",
+        options: [
+          { key: "A", cn: "1/5", vi: "1/5" },
+          { key: "B", cn: "1/10", vi: "1/10" },
+          { key: "C", cn: "1/15", vi: "1/15" },
+          { key: "D", cn: "1/20", vi: "1/20" }
+        ],
+        ans: "C",
+        exp: "Diện tích đất liền Trung Quốc khoảng 9,6 triệu km², chiếm khoảng 1/15 tổng diện tích đất liền toàn cầu (lớn thứ 3 thế giới sau Nga và Canada)."
+      },
+      {
+        id: "1-7", topic: 1, origNum: 7,
+        qCn: "中国虽然东西两端的地方时相差四个多小时，但是全国统一采用什么时间？",
+        qVi: "Mặc dù giờ địa phương ở hai cực Đông - Tây của Trung Quốc chênh nhau hơn 4 tiếng, nhưng cả nước thống nhất sử dụng giờ nào?",
+        options: [
+          { key: "A", cn: "上海时间", vi: "Giờ Thượng Hải" },
+          { key: "B", cn: "北京时间", vi: "Giờ Bắc Kinh" },
+          { key: "C", cn: "广州时间", vi: "Giờ Quảng Châu" },
+          { key: "D", cn: "乌鲁木齐时间", vi: "Giờ Urumqi" }
+        ],
+        ans: "B",
+        exp: "Lãnh thổ Trung Quốc trải dài qua 5 múi giờ (từ Đông 5 đến Đông 9), nhưng toàn quốc thống nhất dùng giờ chuẩn của múi giờ Đông 8 gọi là “Giờ Bắc Kinh” (北京时间)."
+      },
+      {
+        id: "1-8", topic: 1, origNum: 8,
+        qCn: "中国地势逐渐下降的方向是什么？",
+        qVi: "Hướng thấp dần của địa thế Trung Quốc là hướng nào?",
+        options: [
+          { key: "A", cn: "自北向南", vi: "Từ Bắc xuống Nam" },
+          { key: "B", cn: "自东向西", vi: "Từ Đông sang Tây" },
+          { key: "C", cn: "自西向东", vi: "Từ Tây sang Đông" },
+          { key: "D", cn: "自南向北", vi: "Từ Nam lên Bắc" }
+        ],
+        ans: "C",
+        exp: "Địa thế Trung Quốc cao ở phía Tây (cao nguyên Thanh Tạng) và thấp dần về phía Đông ra biển (西高东低，自西向东逐渐下降)."
+      },
+      {
+        id: "1-9", topic: 1, origNum: 9,
+        qCn: "中国地势大致可以分为几个阶梯？",
+        qVi: "Địa thế Trung Quốc đại khái có thể chia thành mấy bậc thang?",
+        options: [
+          { key: "A", cn: "两个", vi: "Hai bậc" },
+          { key: "B", cn: "三个", vi: "Ba bậc" },
+          { key: "C", cn: "四个", vi: "Bốn bậc" },
+          { key: "D", cn: "五个", vi: "Năm bậc" }
+        ],
+        ans: "B",
+        exp: "Địa thế Trung Quốc phân bố theo 3 bậc thang rõ rệt từ Tây sang Đông (三级阶梯)."
+      },
+      {
+        id: "1-10", topic: 1, origNum: 10,
+        qCn: "东西部地势的差异对人口分布有什么影响？",
+        qVi: "Sự chênh lệch địa thế giữa miền Đông và miền Tây có ảnh hưởng gì đến phân bố dân cư?",
+        options: [
+          { key: "A", cn: "西部人口总是比东部多", vi: "Dân số miền Tây luôn đông hơn miền Đông" },
+          { key: "B", cn: "对居住没有影响", vi: "Không ảnh hưởng đến việc cư trú" },
+          { key: "C", cn: "人口更多集中在东部", vi: "Dân số tập trung nhiều hơn ở miền Đông" },
+          { key: "D", cn: "人口分布绝对均匀", vi: "Phân bố dân số đồng đều tuyệt đối" }
+        ],
+        ans: "C",
+        exp: "Miền Đông chủ yếu là đồng bằng, đồi thấp, khí hậu ôn hòa thuận lợi cho nông nghiệp và giao thông nên dân cư tập trung rất đông đúc."
+      },
+      {
+        id: "1-11", topic: 1, origNum: 11,
+        qCn: "关于中国的国土，下列哪项说法正确？",
+        qVi: "Về lãnh thổ Trung Quốc, nhận định nào sau đây là đúng?",
+        options: [
+          { key: "A", cn: "全部是平原", vi: "Toàn bộ là đồng bằng" },
+          { key: "B", cn: "只有热带气候", vi: "Chỉ có khí hậu nhiệt đới" },
+          { key: "C", cn: "地形多种多样，景观各不相同", vi: "Địa hình đa dạng phong phú, cảnh quan muôn màu muôn vẻ" },
+          { key: "D", cn: "全部是高原", vi: "Toàn bộ là cao nguyên" }
+        ],
+        ans: "C",
+        exp: "Trung Quốc có đầy đủ cả 5 loại địa hình cơ bản (núi, cao nguyên, bồn địa, đồng bằng, đồi) tạo nên cảnh quan tự nhiên vô cùng đa dạng."
+      },
+
+      // ==================== CHỦ ĐỀ 2 (13 CÂU: 1 - 13) ====================
+      {
+        id: "2-1", topic: 2, origNum: 1,
+        qCn: "中国是一个什么样的国家？",
+        qVi: "Trung Quốc là một quốc gia như thế nào?",
+        options: [
+          { key: "A", cn: "人口较少的国家", vi: "Quốc gia có dân số tương đối ít" },
+          { key: "B", cn: "人口众多的国家", vi: "Quốc gia đông dân" },
+          { key: "C", cn: "人口分布均匀的国家", vi: "Quốc gia có dân số phân bố đồng đều" },
+          { key: "D", cn: "人口老龄化程度最低的国家", vi: "Quốc gia có mức độ già hóa dân số thấp nhất" }
+        ],
+        ans: "B",
+        exp: "Với hơn 1,4 tỷ dân, Trung Quốc là một trong những quốc gia đông dân nhất thế giới (人口众多的国家)."
+      },
+      {
+        id: "2-2", topic: 2, origNum: 2,
+        qCn: "中国是一个统一的多民族国家，共有多少个民族？",
+        qVi: "Trung Quốc là một quốc gia đa dân tộc thống nhất, có tổng cộng bao nhiêu dân tộc?",
+        options: [
+          { key: "A", cn: "50个", vi: "50 dân tộc" },
+          { key: "B", cn: "55个", vi: "55 dân tộc" },
+          { key: "C", cn: "56个", vi: "56 dân tộc" },
+          { key: "D", cn: "60个", vi: "60 dân tộc" }
+        ],
+        ans: "C",
+        exp: "Trung Quốc có tổng cộng 56 dân tộc anh em cùng chung sống."
+      },
+      {
+        id: "2-3", topic: 2, origNum: 3,
+        qCn: "除汉族以外，中国还有多少个少数民族？",
+        qVi: "Ngoài dân tộc Hán ra, Trung Quốc còn có bao nhiêu dân tộc thiểu số?",
+        options: [
+          { key: "A", cn: "45个", vi: "45 dân tộc" },
+          { key: "B", cn: "50个", vi: "50 dân tộc" },
+          { key: "C", cn: "55个", vi: "55 dân tộc" },
+          { key: "D", cn: "56个", vi: "56 dân tộc" }
+        ],
+        ans: "C",
+        exp: "Trong 56 dân tộc của Trung Quốc, dân tộc Hán chiếm đa số (hơn 91%) và có 55 dân tộc thiểu số."
+      },
+      {
+        id: "2-4", topic: 2, origNum: 4,
+        qCn: "下列哪个民族是中国人口最多的少数民族？",
+        qVi: "Dân tộc nào dưới đây là dân tộc thiểu số đông dân nhất Trung Quốc?",
+        options: [
+          { key: "A", cn: "回族", vi: "Dân tộc Hồi" },
+          { key: "B", cn: "满族", vi: "Dân tộc Mãn" },
+          { key: "C", cn: "维吾尔族", vi: "Dân tộc Duy Ngô Nhĩ" },
+          { key: "D", cn: "壮族", vi: "Dân tộc Choang" }
+        ],
+        ans: "D",
+        exp: "Dân tộc Choang (壮族) chủ yếu sinh sống ở Khu tự trị dân tộc Choang Quảng Tây, là dân tộc thiểu số đông dân nhất Trung Quốc."
+      },
+      {
+        id: "2-5", topic: 2, origNum: 5,
+        qCn: "普通话主要以哪种方言为基础？",
+        qVi: "Tiếng Phổ thông (Quan thoại chuẩn) chủ yếu lấy phương ngôn nào làm cơ sở?",
+        options: [
+          { key: "A", cn: "北方话", vi: "Tiếng phương Bắc (Bắc phương thoại)" },
+          { key: "B", cn: "广东话", vi: "Tiếng Quảng Đông" },
+          { key: "C", cn: "上海话", vi: "Tiếng Thượng Hải" },
+          { key: "D", cn: "福建话", vi: "Tiếng Phúc Kiến" }
+        ],
+        ans: "A",
+        exp: "Tiếng Phổ thông Trung Quốc lấy ngữ âm Bắc Kinh làm âm chuẩn, lấy phương ngôn miền Bắc (北方话) làm phương ngôn cơ sở."
+      },
+      {
+        id: "2-6", topic: 2, origNum: 6,
+        qCn: "中国的计划生育政策于哪个时期开始全面推行“一对夫妻只生一个孩子”的政策？",
+        qVi: "Chính sách kế hoạch hóa gia đình của Trung Quốc bắt đầu thực hiện toàn diện chính sách “mỗi cặp vợ chồng chỉ sinh một con” vào thời kỳ nào?",
+        options: [
+          { key: "A", cn: "20世纪50年代初", vi: "Đầu những năm 1950" },
+          { key: "B", cn: "20世纪70年代末", vi: "Cuối những năm 1970" },
+          { key: "C", cn: "2015年以后", vi: "Sau năm 2015" },
+          { key: "D", cn: "20世纪30年代", vi: "Những năm 1930" }
+        ],
+        ans: "B",
+        exp: "Từ cuối thập niên 1970 (khoảng năm 1979-1980), Trung Quốc bắt đầu thực thi nghiêm ngặt chính sách một con để kiểm soát bùng nổ dân số."
+      },
+      {
+        id: "2-7", topic: 2, origNum: 7,
+        qCn: "中国从哪一年起允许夫妇生育三个子女？",
+        qVi: "Trung Quốc bắt đầu cho phép các cặp vợ chồng sinh ba con từ năm nào?",
+        options: [
+          { key: "A", cn: "2021年", vi: "Năm 2021" },
+          { key: "B", cn: "2005年", vi: "Năm 2005" },
+          { key: "C", cn: "1995年", vi: "Năm 1995" },
+          { key: "D", cn: "2010年", vi: "Năm 2010" }
+        ],
+        ans: "A",
+        exp: "Năm 2016 Trung Quốc thực hiện chính sách 2 con toàn diện, và đến tháng 5/2021 chính thức thông qua chính sách cho phép sinh 3 con."
+      },
+      {
+        id: "2-8", topic: 2, origNum: 8,
+        qCn: "目前中国突出的人口问题是什么？",
+        qVi: "Vấn đề dân số nổi cộm hiện nay của Trung Quốc là gì?",
+        options: [
+          { key: "A", cn: "人口分布均衡", vi: "Phân bố dân số cân bằng" },
+          { key: "B", cn: "人口老龄化、出生率下降和人口负增长", vi: "Già hóa dân số, tỷ lệ sinh giảm và tăng trưởng dân số âm" },
+          { key: "C", cn: "人口完全年轻化", vi: "Dân số hoàn toàn trẻ hóa" },
+          { key: "D", cn: "没有国内人口迁移", vi: "Không có di cư dân số trong nước" }
+        ],
+        ans: "B",
+        exp: "Hiện nay Trung Quốc đang đối mặt với tình trạng già hóa dân số nhanh, tỷ lệ sinh sụt giảm và bắt đầu bước vào giai đoạn tăng trưởng dân số âm."
+      },
+      {
+        id: "2-9", topic: 2, origNum: 9,
+        qCn: "中国传统的人口观念“早生贵子”“多子多福”主要体现了什么？",
+        qVi: "Quan niệm dân số truyền thống của Trung Quốc như “sớm sinh quý tử”, “nhiều con nhiều phúc” chủ yếu thể hiện điều gì?",
+        options: [
+          { key: "A", cn: "传统社会鼓励多生育的观念", vi: "Quan niệm xã hội truyền thống khuyến khích sinh nhiều con" },
+          { key: "B", cn: "传统社会鼓励晚婚晚育的观念", vi: "Quan niệm xã hội truyền thống khuyến khích kết hôn muộn, sinh muộn" },
+          { key: "C", cn: "现代社会的人口政策", vi: "Chính sách dân số của xã hội hiện đại" },
+          { key: "D", cn: "人口迁移的主要原因", vi: "Nguyên nhân chính của việc di cư dân số" }
+        ],
+        ans: "A",
+        exp: "Xã hội nông nghiệp truyền thống coi trọng nhân lực lao động và nối dõi tông đường nên rất khuyến khích kết hôn sớm, sinh nhiều con."
+      },
+      {
+        id: "2-10", topic: 2, origNum: 10,
+        qCn: "目前，中国不同地区使用的汉字规范形式主要包括哪两种？",
+        qVi: "Hiện nay, hình thức chữ Hán quy chuẩn được sử dụng ở các khu vực khác nhau của Trung Quốc chủ yếu gồm hai loại nào?",
+        options: [
+          { key: "A", cn: "甲骨文和金文", vi: "Giáp cốt văn và Kim văn" },
+          { key: "B", cn: "篆书和隶书", vi: "Chữ Triện và chữ Lệ" },
+          { key: "C", cn: "简体字和繁体字", vi: "Chữ Giản thể và chữ Phồn thể" },
+          { key: "D", cn: "楷书和行书", vi: "Chữ Khải và chữ Hành" }
+        ],
+        ans: "C",
+        exp: "Trung Quốc đại lục dùng chữ Giản thể (简体字), trong khi Hồng Kông, Ma Cao và Đài Loan vẫn dùng chữ Phồn thể (繁体字)."
+      },
+      {
+        id: "2-11", topic: 2, origNum: 11,
+        qCn: "为什么中国西部地区的人口密度通常低于东部地区？",
+        qVi: "Tại sao mật độ dân số khu vực miền Tây Trung Quốc thường thấp hơn khu vực miền Đông?",
+        options: [
+          { key: "A", cn: "因为西部地区自然条件较差，地形、气候等因素限制了人口分布", vi: "Vì điều kiện tự nhiên miền Tây kém hơn, các yếu tố địa hình, khí hậu hạn chế sự phân bố dân cư" },
+          { key: "B", cn: "因为西部地区没有任何城市", vi: "Vì khu vực miền Tây không có bất kỳ thành phố nào" },
+          { key: "C", cn: "因为东部地区的土地面积远远大于西部地区", vi: "Vì diện tích đất đai miền Đông lớn hơn rất nhiều so với miền Tây" },
+          { key: "D", cn: "因为西部地区禁止人口迁入", vi: "Vì khu vực miền Tây cấm người dân nhập cư" }
+        ],
+        ans: "A",
+        exp: "Miền Tây Trung Quốc nhiều núi cao, cao nguyên, sa mạc khô hạn nên điều kiện sinh sống và phát triển kinh tế khó khăn hơn miền Đông."
+      },
+      {
+        id: "2-12", topic: 2, origNum: 12,
+        qCn: "下列哪一项正确地对应了方言及其主要分布地区？",
+        qVi: "Phương án nào sau đây ghép đúng phương ngôn với khu vực phân bố chính của nó?",
+        options: [
+          { key: "A", cn: "吴方言—广东、香港和澳门", vi: "Phương ngôn Ngô — Quảng Đông, Hồng Kông và Ma Cao" },
+          { key: "B", cn: "粤方言—广东、香港和澳门", vi: "Phương ngôn Việt (Quảng Đông) — Quảng Đông, Hồng Kông và Ma Cao" },
+          { key: "C", cn: "闽方言—内蒙古和新疆", vi: "Phương ngôn Mân — Nội Mông và Tân Cương" },
+          { key: "D", cn: "湘方言—黑龙江和吉林", vi: "Phương ngôn Tương — Hắc Long Giang và Cát Lâm" }
+        ],
+        ans: "B",
+        exp: "Phương ngôn Việt (粤方言 - tiếng Quảng Đông) phân bố chủ yếu tại Quảng Đông, Quảng Tây, Hồng Kông và Ma Cao. (Ngô ở Giang Tô/Chiết Giang; Mân ở Phúc Kiến/Đài Loan; Tương ở Hồ Nam)."
+      },
+      {
+        id: "2-13", topic: 2, origNum: 13,
+        qCn: "下列关于现代汉语和汉字的说法，哪一项不正确？",
+        qVi: "Phát biểu nào sau đây về tiếng Hán hiện đại và chữ Hán là KHÔNG đúng?",
+        options: [
+          { key: "A", cn: "普通话是现代汉语的标准语。", vi: "Tiếng Phổ thông là ngôn ngữ chuẩn của tiếng Hán hiện đại." },
+          { key: "B", cn: "普通话以北京语音为标准音，以北方方言为基础方言。", vi: "Tiếng Phổ thông lấy ngữ âm Bắc Kinh làm âm chuẩn, lấy phương ngôn miền Bắc làm phương ngôn cơ sở." },
+          { key: "C", cn: "汉字是记录汉语的文字，具有悠久的历史。", vi: "Chữ Hán là văn tự ghi lại tiếng Hán, có lịch sử lâu đời." },
+          { key: "D", cn: "中国各民族都只使用汉字，不存在其他民族文字", vi: "Tất cả các dân tộc Trung Quốc đều chỉ sử dụng chữ Hán, không tồn tại chữ viết của các dân tộc khác" }
+        ],
+        ans: "D",
+        exp: "Câu D sai vì nhiều dân tộc thiểu số ở Trung Quốc có ngôn ngữ và hệ thống chữ viết riêng như chữ Tạng, chữ Mông Cổ, chữ Duy Ngô Nhĩ, chữ Triều Tiên..."
+      },
+
+      // ==================== CHỦ ĐỀ 3 (15 CÂU: 2 - 16) ====================
+      {
+        id: "3-2", topic: 3, origNum: 2,
+        qCn: "中国已发现的最古老的文字是刻在龟甲、兽骨上的：",
+        qVi: "Loại chữ viết cổ xưa nhất từng được phát hiện ở Trung Quốc khắc trên mai rùa, xương thú là:",
+        options: [
+          { key: "A", cn: "金文", vi: "Kim văn" },
+          { key: "B", cn: "甲骨文", vi: "Giáp cốt văn" },
+          { key: "C", cn: "小篆", vi: "Tiểu triện" },
+          { key: "D", cn: "隶书", vi: "Lệ thư" }
+        ],
+        ans: "B",
+        exp: "Giáp cốt văn (甲骨文) có từ thời nhà Thương, được khắc trên mai rùa và xương thú để bói toán, là văn tự cổ xưa nhất có hệ thống của Trung Quốc."
+      },
+      {
+        id: "3-3", topic: 3, origNum: 3,
+        qCn: "西周分封制与宗法制度的核心政治依据是按什么分配权力？",
+        qVi: "Cơ sở chính trị cốt lõi của chế độ phân phong và chế độ tông pháp thời Tây Chu là phân chia quyền lực dựa theo yếu tố nào?",
+        options: [
+          { key: "A", cn: "行政区域关系", vi: "Quan hệ khu vực hành chính" },
+          { key: "B", cn: "血缘关系", vi: "Quan hệ huyết thống" },
+          { key: "C", cn: "军事权力关系", vi: "Quan hệ quyền lực quân sự" },
+          { key: "D", cn: "文化阶层关系", vi: "Quan hệ tầng lớp văn hóa" }
+        ],
+        ans: "B",
+        exp: "Chế độ Tông pháp và Phân phong thời Tây Chu lấy quan hệ huyết thống thân sơ (血缘关系) và chế độ đích trưởng tử kế thừa làm hạt nhân phân chia quyền lực."
+      },
+      {
+        id: "3-4", topic: 3, origNum: 4,
+        qCn: "使儒家思想成为中国封建社会正统思想的政策是：",
+        qVi: "Chính sách nào đã đưa tư tưởng Nho gia trở thành tư tưởng chính thống của xã hội phong kiến Trung Quốc?",
+        options: [
+          { key: "A", cn: "焚书坑儒", vi: "Đốt sách chôn Nho" },
+          { key: "B", cn: "休养生息", vi: "Nghỉ ngơi dưỡng sức" },
+          { key: "C", cn: "罢黜百家，独尊儒术", vi: "Bãi truất bách gia, độc tôn Nho thuật" },
+          { key: "D", cn: "百家争鸣", vi: "Bách gia tranh minh" }
+        ],
+        ans: "C",
+        exp: "Hán Vũ Đế chấp nhận kiến nghị của Đổng Trọng Thư, thực thi chính sách “Bãi truất bách gia, độc tôn Nho thuật”, xác lập địa vị độc tôn của Nho giáo."
+      },
+      {
+        id: "3-5", topic: 3, origNum: 5,
+        qCn: "标志着中国近代史开端的历史事件是：",
+        qVi: "Sự kiện lịch sử đánh dấu sự mở đầu của lịch sử cận đại Trung Quốc là:",
+        options: [
+          { key: "A", cn: "1840年鸦片战争", vi: "Chiến tranh Nha phiến năm 1840" },
+          { key: "B", cn: "1861年洋务运动", vi: "Phong trào Dương vụ năm 1861" },
+          { key: "C", cn: "1894年甲午战争", vi: "Chiến tranh Giáp Ngọ năm 1894" },
+          { key: "D", cn: "1911年辛亥革命", vi: "Cách mạng Tân Hợi năm 1911" }
+        ],
+        ans: "A",
+        exp: "Chiến tranh Nha phiến năm 1840 mở đầu cho quá trình Trung Quốc từ xã hội phong kiến độc lập chuyển thành xã hội nửa thuộc địa, nửa phong kiến."
+      },
+      {
+        id: "3-6", topic: 3, origNum: 6,
+        qCn: "中国近代社会的基本性质是什么？",
+        qVi: "Tính chất cơ bản của xã hội cận đại Trung Quốc là gì?",
+        options: [
+          { key: "A", cn: "封建社会", vi: "Xã hội phong kiến" },
+          { key: "B", cn: "资本主义社会", vi: "Xã hội tư bản chủ nghĩa" },
+          { key: "C", cn: "半殖民地半封建社会", vi: "Xã hội nửa thuộc địa nửa phong kiến" },
+          { key: "D", cn: "社会主义社会", vi: "Xã hội xã hội chủ nghĩa" }
+        ],
+        ans: "C",
+        exp: "Từ năm 1840 đến năm 1949, tính chất cơ bản của xã hội Trung Quốc là xã hội nửa thuộc địa nửa phong kiến (半殖民地半封建社会)."
+      },
+      {
+        id: "3-7", topic: 3, origNum: 7,
+        qCn: "鸦片战争后清政府被迫签订的第一个不平等条约是：",
+        qVi: "Hiệp ước bất bình đẳng đầu tiên mà chính phủ nhà Thanh buộc phải ký sau Chiến tranh Nha phiến là:",
+        options: [
+          { key: "A", cn: "《马关条约》", vi: "Điều ước Mã Quan" },
+          { key: "B", cn: "《南京条约》", vi: "Điều ước Nam Kinh" },
+          { key: "C", cn: "《辛丑条约》", vi: "Điều ước Tân Sửu" },
+          { key: "D", cn: "《北京条约》", vi: "Điều ước Bắc Kinh" }
+        ],
+        ans: "B",
+        exp: "Năm 1842, nhà Thanh ký với Anh “Điều ước Nam Kinh” (《南京条约》) - hiệp ước bất bình đẳng đầu tiên trong lịch sử cận đại Trung Quốc."
+      },
+      {
+        id: "3-8", topic: 3, origNum: 8,
+        qCn: "辛亥革命是哪一年发生的?",
+        qVi: "Cách mạng Tân Hợi nổ ra vào năm nào?",
+        options: [
+          { key: "A", cn: "1919年", vi: "Năm 1919" },
+          { key: "B", cn: "1911年", vi: "Năm 1911" },
+          { key: "C", cn: "1949年", vi: "Năm 1949" },
+          { key: "D", cn: "1978年", vi: "Năm 1978" }
+        ],
+        ans: "B",
+        exp: "Cách mạng Tân Hợi nổ ra năm 1911 do Tôn Trung Sơn lãnh đạo, lật đổ triều đại nhà Thanh và chấm dứt hơn 2.000 năm chế độ quân chủ chuyên chế."
+      },
+      {
+        id: "3-9", topic: 3, origNum: 9,
+        qCn: "中华人民共和国宣告成立的具体时间是：",
+        qVi: "Thời gian cụ thể tuyên bố thành lập nước Cộng hòa Nhân dân Trung Hoa là:",
+        options: [
+          { key: "A", cn: "1949年1月1日", vi: "Ngày 1 tháng 1 năm 1949" },
+          { key: "B", cn: "1949年10月1日", vi: "Ngày 1 tháng 10 năm 1949" },
+          { key: "C", cn: "1949年10月10日", vi: "Ngày 10 tháng 10 năm 1949" },
+          { key: "D", cn: "1949年12月25日", vi: "Ngày 25 tháng 12 năm 1949" }
+        ],
+        ans: "B",
+        exp: "Ngày 01/10/1949, Chủ tịch Mao Trạch Đông tuyên bố thành lập nước CHND Trung Hoa tại lễ khai quốc trên quảng trường Thiên An Môn."
+      },
+      {
+        id: "3-10", topic: 3, origNum: 10,
+        qCn: "社会主义初级阶段基本路线“一个中心，两个基本点”是指：",
+        qVi: "Đường lối cơ bản giai đoạn đầu chủ nghĩa xã hội “Một trung tâm, hai điểm cơ bản” là chỉ:",
+        options: [
+          { key: "A", cn: "以文化为中心；坚持独立与开放", vi: "Lấy văn hóa làm trung tâm; kiên trì độc lập và mở cửa" },
+          { key: "B", cn: "以经济建设为中心；坚持四项基本原则、坚持改革开放", vi: "Lấy xây dựng kinh tế làm trung tâm; kiên trì 4 nguyên tắc cơ bản, kiên trì cải cách mở cửa" },
+          { key: "C", cn: "以农村为中心；发展特区", vi: "Lấy nông thôn làm trung tâm; phát triển đặc khu" },
+          { key: "D", cn: "以现代化为中心；扶贫", vi: "Lấy hiện đại hóa làm trung tâm; xóa đói giảm nghèo" }
+        ],
+        ans: "B",
+        exp: "“Một trung tâm” là lấy xây dựng kinh tế làm trung tâm; “Hai điểm cơ bản” là kiên trì 4 nguyên tắc cơ bản và kiên trì cải cách mở cửa."
+      },
+      {
+        id: "3-11", topic: 3, origNum: 11,
+        qCn: "中国政府对香港、澳门恢复行使主权所采取的科学构想是：",
+        qVi: "Cấu tưởng khoa học mà Chính phủ Trung Quốc áp dụng để khôi phục việc thực thi chủ quyền đối với Hồng Kông và Ma Cao là:",
+        options: [
+          { key: "A", cn: "民族区域自治", vi: "Tự trị khu vực dân tộc" },
+          { key: "B", cn: "“一个国家，两种制度”", vi: "“Một quốc gia, hai chế độ”" },
+          { key: "C", cn: "高度中央集权", vi: "Tập quyền trung ương cao độ" },
+          { key: "D", cn: "地方完全分权", vi: "Địa phương phân quyền hoàn toàn" }
+        ],
+        ans: "B",
+        exp: "Đặng Tiểu Bình đề xuất phương châm “Một quốc gia, hai chế độ” (一国两制), áp dụng thành công khi thu hồi Hồng Kông (1997) và Ma Cao (1999)."
+      },
+      {
+        id: "3-12", topic: 3, origNum: 12,
+        qCn: "中国的第一个五年计划始于哪一年？",
+        qVi: "Kế hoạch 5 năm lần thứ nhất của Trung Quốc bắt đầu từ năm nào?",
+        options: [
+          { key: "A", cn: "1949年", vi: "Năm 1949" },
+          { key: "B", cn: "1953年", vi: "Năm 1953" },
+          { key: "C", cn: "1966年", vi: "Năm 1966" },
+          { key: "D", cn: "1978年", vi: "Năm 1978" }
+        ],
+        ans: "B",
+        exp: "Kế hoạch 5 năm lần thứ nhất của Trung Quốc được thực hiện từ năm 1953 đến năm 1957, tập trung ưu tiên phát triển công nghiệp nặng."
+      },
+      {
+        id: "3-13", topic: 3, origNum: 13,
+        qCn: "中华人民共和国成立初期的经济发展模式深受哪个国家的影响？",
+        qVi: "Mô hình phát triển kinh tế thời kỳ đầu thành lập nước CHND Trung Hoa chịu ảnh hưởng sâu sắc từ quốc gia nào?",
+        options: [
+          { key: "A", cn: "印度", vi: "Ấn Độ" },
+          { key: "B", cn: "美国", vi: "Mỹ" },
+          { key: "C", cn: "日本", vi: "Nhật Bản" },
+          { key: "D", cn: "苏联", vi: "Liên Xô" }
+        ],
+        ans: "D",
+        exp: "Thời kỳ đầu lập quốc, Trung Quốc học tập và áp dụng mô hình kinh tế kế hoạch hóa tập trung của Liên Xô (苏联)."
+      },
+      {
+        id: "3-14", topic: 3, origNum: 14,
+        qCn: "“文化大革命”始于哪一年？",
+        qVi: "“Cách mạng Văn hóa” bắt đầu vào năm nào?",
+        options: [
+          { key: "A", cn: "1966年", vi: "Năm 1966" },
+          { key: "B", cn: "1978年", vi: "Năm 1978" },
+          { key: "C", cn: "1992年", vi: "Năm 1992" },
+          { key: "D", cn: "1953年", vi: "Năm 1953" }
+        ],
+        ans: "A",
+        exp: "Đại cách mạng văn hóa vô sản kéo dài 10 năm, bắt đầu từ tháng 5 năm 1966 và kết thúc vào tháng 10 năm 1976."
+      },
+      {
+        id: "3-15", topic: 3, origNum: 15,
+        qCn: "邓小平同哪一路线紧密相关？",
+        qVi: "Đặng Tiểu Bình gắn liền mật thiết với đường lối nào?",
+        options: [
+          { key: "A", cn: "闭关自守", vi: "Bế quan tỏa cảng" },
+          { key: "B", cn: "大跃进", vi: "Đại nhảy vọt" },
+          { key: "C", cn: "文化大革命", vi: "Cách mạng Văn hóa" },
+          { key: "D", cn: "改革开放", vi: "Cải cách mở cửa" }
+        ],
+        ans: "D",
+        exp: "Đặng Tiểu Bình được tôn vinh là “Tổng công trình sư” của công cuộc Cải cách mở cửa (改革开放) khởi xướng từ Hội nghị Trung ương 3 khóa XI năm 1978."
+      },
+      {
+        id: "3-16", topic: 3, origNum: 16,
+        qCn: "中国于哪一年正式成为世界贸易组织（WTO）成员？",
+        qVi: "Trung Quốc chính thức trở thành thành viên của Tổ chức Thương mại Thế giới (WTO) vào năm nào?",
+        options: [
+          { key: "A", cn: "1992年", vi: "Năm 1992" },
+          { key: "B", cn: "2001年", vi: "Năm 2001" },
+          { key: "C", cn: "1997年", vi: "Năm 1997" },
+          { key: "D", cn: "2010年", vi: "Năm 2010" }
+        ],
+        ans: "B",
+        exp: "Ngày 11 tháng 12 năm 2001, Trung Quốc chính thức gia nhập WTO, đánh dấu cột mốc quan trọng trong tiến trình hội nhập kinh tế quốc tế."
+      },
+
+      // ==================== CHỦ ĐỀ 4 (10 CÂU: 1 - 10) ====================
+      {
+        id: "4-1", topic: 4, origNum: 1,
+        qCn: "孔子思想体系的核心是什么？",
+        qVi: "Hạt nhân trong hệ thống tư tưởng của Khổng Tử là gì?",
+        options: [
+          { key: "A", cn: "“仁”和“礼”", vi: "“Nhân” và “Lễ”" },
+          { key: "B", cn: "“无为”和“自然”", vi: "“Vô vi” và “Tự nhiên”" },
+          { key: "C", cn: "“兼爱”和“非攻”", vi: "“Kiêm ái” và “Phi công”" },
+          { key: "D", cn: "“法”、“势”和“术”", vi: "“Pháp”, “Thế” và “Thuật”" }
+        ],
+        ans: "A",
+        exp: "Hạt nhân tư tưởng của Khổng Tử là “Nhân” (仁 - lòng yêu thương con người) và “Lễ” (礼 - chuẩn mực đạo đức, trật tự xã hội)."
+      },
+      {
+        id: "4-2", topic: 4, origNum: 2,
+        qCn: "发展了孔子的思想，提出“性善论”并被后世尊为“亚圣”的思想家是：",
+        qVi: "Nhà tư tưởng nào đã phát triển học thuyết của Khổng Tử, đề xuất thuyết “Tính thiện” và được đời sau tôn là “Á Thánh”?",
+        options: [
+          { key: "A", cn: "荀子", vi: "Tuân Tử" },
+          { key: "B", cn: "孟子", vi: "Mạnh Tử" },
+          { key: "C", cn: "董仲舒", vi: "Đổng Trọng Thư" },
+          { key: "D", cn: "朱熹", vi: "Chu Hi" }
+        ],
+        ans: "B",
+        exp: "Mạnh Tử (孟子) chủ trương “Nhân chi sơ, tính bản thiện” (tính thiện), phát triển học thuyết Nhân chính và được tôn là “Á Thánh” (chỉ sau Khổng Tử)."
+      },
+      {
+        id: "4-3", topic: 4, origNum: 3,
+        qCn: "道家在治理国家和对待自然方面的核心主张是：",
+        qVi: "Chủ trương cốt lõi của Đạo gia trong việc trị quốc và đối đãi với tự nhiên là:",
+        options: [
+          { key: "A", cn: "“以法治国”与“尚贤”", vi: "“Lấy pháp trị nước” và “Thượng hiền”" },
+          { key: "B", cn: "“无为而治”与“顺应自然（道法自然）”", vi: "“Vô vi nhi trị” và “Thuận theo tự nhiên (Đạo pháp tự nhiên)”" },
+          { key: "C", cn: "“以礼治国”与“修身齐家”", vi: "“Lấy lễ trị nước” và “Tu thân tề gia”" },
+          { key: "D", cn: "“实行兼爱”与“反对战争”", vi: "“Thực hành kiêm ái” và “Phản đối chiến tranh”" }
+        ],
+        ans: "B",
+        exp: "Đạo gia (Lão Tử, Trang Tử) chủ trương “Vô vi nhi trị” (không can thiệp thô bạo) và “Đạo pháp tự nhiên” (sống hài hòa, thuận theo quy luật tự nhiên)."
+      },
+      {
+        id: "4-4", topic: 4, origNum: 4,
+        qCn: "汉朝末年兴起的道教，尊奉谁为教祖（太上老君），并将其著作作为主要经典之一？",
+        qVi: "Đạo giáo hưng khởi vào cuối thời Hán tôn ai làm giáo tổ (Thái Thượng Lão Quân) và coi tác phẩm của ông là kinh điển chính?",
+        options: [
+          { key: "A", cn: "孔子 — 《论语》", vi: "Khổng Tử — Luận Ngữ" },
+          { key: "B", cn: "老子 — 《道德经》", vi: "Lão Tử — Đạo Đức Kinh" },
+          { key: "C", cn: "庄子 — 《庄子》", vi: "Trang Tử — Trang Tử" },
+          { key: "D", cn: "墨子 — 《墨子》", vi: "Mặc Tử — Mặc Tử" }
+        ],
+        ans: "B",
+        exp: "Đạo giáo tôn Lão Tử (老子) làm Thái Thượng Lão Quân (giáo tổ) và lấy cuốn “Đạo Đức Kinh” (《道德经》) làm kinh điển cốt lõi."
+      },
+      {
+        id: "4-5", topic: 4, origNum: 5,
+        qCn: "老子指出的“任何矛盾双方到了极端就会向对立方向转化”的辩证法思想是：",
+        qVi: "Tư tưởng biện chứng mà Lão Tử chỉ ra: “Bất kỳ mặt đối lập nào khi phát triển đến cực điểm đều sẽ chuyển hóa sang hướng ngược lại” là:",
+        options: [
+          { key: "A", cn: "“物极必反”", vi: "“Vật cực tất phản”" },
+          { key: "B", cn: "“人定胜天”", vi: "“Nhân định thắng thiên”" },
+          { key: "C", cn: "“天人感应”", vi: "“Thiên nhân cảm ứng”" },
+          { key: "D", cn: "“和而不同”", vi: "“Hòa nhi bất đồng”" }
+        ],
+        ans: "A",
+        exp: "“Vật cực tất phản” (物极必反 - sự vật phát triển đến cực điểm ắt sẽ đảo ngược lại) là tư tưởng biện chứng nổi tiếng của Lão Tử."
+      },
+      {
+        id: "4-6", topic: 4, origNum: 6,
+        qCn: "由菩提达摩传入中国，主张修习禅定的汉传佛教宗派禅宗，其核心思想是：",
+        qVi: "Thiền tông - tông phái Phật giáo Hán truyền do Bồ Đề Đạt Ma truyền vào Trung Quốc, chủ trương tu tập thiền định có tư tưởng cốt lõi là:",
+        options: [
+          { key: "A", cn: "“罢黜百家，独尊儒术”", vi: "“Bãi truất bách gia, độc tôn Nho thuật”" },
+          { key: "B", cn: "“不立文字，教外别传；直指人心，见性成佛”", vi: "“Bất lập văn tự, giáo ngoại biệt truyền; trực chỉ nhân tâm, kiến tính thành Phật”" },
+          { key: "C", cn: "“无为而治，顺其自然”", vi: "“Vô vi nhi trị, thuận kỳ tự nhiên”" },
+          { key: "D", cn: "“以法治国，赏罚分明”", vi: "“Lấy pháp trị nước, thưởng phạt phân minh”" }
+        ],
+        ans: "B",
+        exp: "Tôn chỉ cốt lõi của Thiền tông là không câu nệ kinh điển văn tự, truyền tâm ấn ngoài giáo lý, chỉ thẳng vào tâm người, thấy rõ Phật tính để thành Phật."
+      },
+      {
+        id: "4-7", topic: 4, origNum: 7,
+        qCn: "儒家思想是由谁创立的？",
+        qVi: "Tư tưởng Nho gia do ai sáng lập?",
+        options: [
+          { key: "A", cn: "孟子", vi: "Mạnh Tử" },
+          { key: "B", cn: "孔子", vi: "Khổng Tử" },
+          { key: "C", cn: "荀子", vi: "Tuân Tử" },
+          { key: "D", cn: "董仲舒", vi: "Đổng Trọng Thư" }
+        ],
+        ans: "B",
+        exp: "Khổng Tử (孔子 - Khổng Khâu, thời Xuân Thu) là người sáng lập ra học phái Nho gia."
+      },
+      {
+        id: "4-8", topic: 4, origNum: 8,
+        qCn: "“儒”是指什么？",
+        qVi: "Chữ “Nho” (儒) dùng để chỉ đối tượng nào?",
+        options: [
+          { key: "A", cn: "有学问的人", vi: "Người có học vấn, tri thức" },
+          { key: "B", cn: "有权力的人", vi: "Người có quyền lực" },
+          { key: "C", cn: "有财富的人", vi: "Người có tiền tài, giàu có" },
+          { key: "D", cn: "有地位的人", vi: "Người có địa vị cao" }
+        ],
+        ans: "A",
+        exp: "Ban đầu “Nho” chỉ những người có học thức, tinh thông lễ nhạc, văn hiến thời cổ đại (有学问的人)."
+      },
+      {
+        id: "4-9", topic: 4, origNum: 9,
+        qCn: "禅宗最早由谁传入中国？",
+        qVi: "Thiền tông sớm nhất được ai truyền vào Trung Quốc?",
+        options: [
+          { key: "A", cn: "玄奘", vi: "Huyền Trang" },
+          { key: "B", cn: "菩提达摩", vi: "Bồ Đề Đạt Ma" },
+          { key: "C", cn: "鉴真", vi: "Giám Chân" },
+          { key: "D", cn: "鸠摩罗什", vi: "Cưu Ma La Thập" }
+        ],
+        ans: "B",
+        exp: "Bồ Đề Đạt Ma (菩提达摩) từ Thiên Trúc (Ấn Độ) sang Trung Quốc thời Nam Bắc Triều, được tôn là Sơ tổ Thiền tông Trung Quốc."
+      },
+      {
+        id: "4-10", topic: 4, origNum: 10,
+        qCn: "董仲舒提出的儒家思想不包括以下哪一项？",
+        qVi: "Tư tưởng Nho gia do Đổng Trọng Thư đề xuất KHÔNG bao gồm nội dung nào dưới đây?",
+        options: [
+          { key: "A", cn: "天人感应", vi: "Thiên nhân cảm ứng" },
+          { key: "B", cn: "三纲五常", vi: "Tam cương ngũ thường" },
+          { key: "C", cn: "君权神授", vi: "Quân quyền thần thụ" },
+          { key: "D", cn: "无为而治", vi: "Vô vi nhi trị" }
+        ],
+        ans: "D",
+        exp: "“Vô vi nhi trị” (无为而治) là tư tưởng của Đạo gia (Lão Tử), không phải của Đổng Trọng Thư."
+      },
+
+      // ==================== CHỦ ĐỀ 5 (14 CÂU: 2 - 15) ====================
+      {
+        id: "5-2", topic: 5, origNum: 2,
+        qCn: "清明节期间，人们常常结伴到郊外春游、放风筝，这种活动在古代称为什么？",
+        qVi: "Vào dịp Tết Thanh minh, mọi người thường rủ nhau ra ngoại ô du xuân, thả diều, hoạt động này thời xưa gọi là gì?",
+        options: [
+          { key: "A", cn: "踏青", vi: "Đạp thanh (dạo chơi trên cỏ xanh)" },
+          { key: "B", cn: "游春", vi: "Du xuân" },
+          { key: "C", cn: "扫墓", vi: "Tảo mộ" },
+          { key: "D", cn: "上坟", vi: "Viếng mộ" }
+        ],
+        ans: "A",
+        exp: "Tiết Thanh minh mùa xuân cây cỏ xanh tươi, hoạt động đi dạo ngoại ô thưởng ngoạn cảnh xuân gọi là “Đạp thanh” (踏青)."
+      },
+      {
+        id: "5-3", topic: 5, origNum: 3,
+        qCn: "农历五月初五端午节吃粽子、赛龙舟、佩戴香袋等许多习俗，是为了纪念哪位楚国爱国诗人？",
+        qVi: "Nhiều phong tục vào Tết Đoan ngọ mùng 5/5 âm lịch như ăn bánh ú, đua thuyền rồng, đeo túi thơm là để tưởng nhớ nhà thơ yêu nước nước Sở nào?",
+        options: [
+          { key: "A", cn: "后羿", vi: "Hậu Nghệ" },
+          { key: "B", cn: "孔子", vi: "Khổng Tử" },
+          { key: "C", cn: "屈原", vi: "Khuất Nguyên" },
+          { key: "D", cn: "老子", vi: "Lão Tử" }
+        ],
+        ans: "C",
+        exp: "Các phong tục Tết Đoan ngọ gắn liền với truyền thuyết tưởng nhớ nhà thơ yêu nước nước Sở Khuất Nguyên (屈原) trầm mình xuống sông Mịch La."
+      },
+      {
+        id: "5-4", topic: 5, origNum: 4,
+        qCn: "傣族泼水节期间，人们“浴佛”及相互泼水寄托的愿望是：",
+        qVi: "Trong dịp Tết Té nước của dân tộc Thái (Đãi), việc mọi người “tắm Phật” và té nước vào nhau gửi gắm ước nguyện gì?",
+        options: [
+          { key: "A", cn: "洗去农作泥土", vi: "Rửa sạch bùn đất đồng áng" },
+          { key: "B", cn: "冲走灾病、祈福", vi: "Gột rửa tai ương bệnh tật, cầu phúc lành" },
+          { key: "C", cn: "祈求水源不枯", vi: "Cầu mong nguồn nước không cạn" },
+          { key: "D", cn: "表达尊老之意", vi: "Bày tỏ lòng kính trọng người già" }
+        ],
+        ans: "B",
+        exp: "Người dân tộc Thái quan niệm nước là biểu tượng của sự thuần khiết, té nước vào nhau là để gột rửa mọi xui xẻo, bệnh tật và chúc phúc năm mới."
+      },
+      {
+        id: "5-5", topic: 5, origNum: 5,
+        qCn: "中国饮食文化以“八大菜系”著称，其中形成历史较早的“四大菜系”是指：",
+        qVi: "Văn hóa ẩm thực Trung Quốc nổi tiếng với “Bát đại thái hệ”, trong đó “Tứ đại thái hệ” hình thành sớm hơn cả là:",
+        options: [
+          { key: "A", cn: "川菜、鲁菜、粤菜、苏菜", vi: "Món Tứ Xuyên, Sơn Đông, Quảng Đông, Giang Tô" },
+          { key: "B", cn: "川菜、湘菜、闽菜、徽菜", vi: "Món Tứ Xuyên, Hồ Nam, Phúc Kiến, An Huy" },
+          { key: "C", cn: "浙菜、徽菜、粤菜、鲁菜", vi: "Món Chiết Giang, An Huy, Quảng Đông, Sơn Đông" },
+          { key: "D", cn: "苏菜、浙菜、湘菜、闽菜", vi: "Món Giang Tô, Chiết Giang, Hồ Nam, Phúc Kiến" }
+        ],
+        ans: "A",
+        exp: "Tứ đại thái hệ truyền thống lâu đời nhất của Trung Quốc là: Lỗ (Sơn Đông), Xuyên (Tứ Xuyên), Việt (Quảng Đông) và Tô (Giang Tô)."
+      },
+      {
+        id: "5-6", topic: 5, origNum: 6,
+        qCn: "在中国茶文化中，人们认为最理想的泡茶器具是：",
+        qVi: "Trong văn hóa trà đạo Trung Quốc, người ta cho rằng dụng cụ pha trà lý tưởng nhất là:",
+        options: [
+          { key: "A", cn: "陶瓷壶", vi: "Ấm gốm sứ" },
+          { key: "B", cn: "紫砂壶", vi: "Ấm Tử Sa" },
+          { key: "C", cn: "铜壶", vi: "Ấm đồng" },
+          { key: "D", cn: "玉石壶", vi: "Ấm ngọc thạch" }
+        ],
+        ans: "B",
+        exp: "Ấm Tử Sa (紫砂壶 - đặc biệt là Tử Sa Nghi Hưng) có kết cấu lỗ khí kép giúp giữ nhiệt và lưu giữ hương vị trà nguyên bản tốt nhất."
+      },
+      {
+        id: "5-7", topic: 5, origNum: 7,
+        qCn: "斟茶时通常只斟七分满。此外，放置茶壶时需要注意什么？",
+        qVi: "Khi rót trà thường chỉ rót đầy 7 phần. Ngoài ra, khi đặt ấm trà cần chú ý điều gì?",
+        options: [
+          { key: "A", cn: "壶嘴不能正对他人", vi: "Vòi ấm không được hướng thẳng vào người khác" },
+          { key: "B", cn: "壶嘴必须朝向主位", vi: "Vòi ấm bắt buộc phải hướng về phía chủ tọa" },
+          { key: "C", cn: "必须打开壶盖", vi: "Phải mở nắp ấm ra" },
+          { key: "D", cn: "必须放在木盘上", vi: "Phải đặt lên khay gỗ" }
+        ],
+        ans: "A",
+        exp: "Trong lễ nghi uống trà Trung Hoa, đặt vòi ấm hướng thẳng vào khách bị coi là bất lịch sự hoặc ngụ ý đuổi khách (壶嘴不能正对他人)."
+      },
+      {
+        id: "5-8", topic: 5, origNum: 8,
+        qCn: "在酒宴上敬酒碰杯时，晚辈或下级为了表示对长辈或上级的尊敬，应当怎么做？",
+        qVi: "Khi chúc rượu cụng ly trên bàn tiệc, bậc vãn bối hoặc cấp dưới để tỏ lòng tôn kính với bậc trưởng bối hoặc cấp trên thì nên làm thế nào?",
+        options: [
+          { key: "A", cn: "自己的酒杯要高于对方", vi: "Ly rượu của mình phải cao hơn đối phương" },
+          { key: "B", cn: "自己的酒杯要低于对方", vi: "Ly rượu của mình phải thấp hơn đối phương" },
+          { key: "C", cn: "单手举杯不接触", vi: "Nâng ly một tay và không chạm ly" },
+          { key: "D", cn: "碰杯时看向别处", vi: "Khi cụng ly thì nhìn đi chỗ khác" }
+        ],
+        ans: "B",
+        exp: "Khi cụng ly chúc rượu, người dưới hạ thấp miệng ly của mình xuống thấp hơn miệng ly của bề trên để thể hiện sự khiêm nhường và tôn kính."
+      },
+      {
+        id: "5-9", topic: 5, origNum: 9,
+        qCn: "在小孩儿满一周岁那天，家人在床上摆放文具、印章、算盘等物品让孩子挑选，以推测其志趣和前途的仪式叫做：",
+        qVi: "Vào ngày đứa trẻ tròn 1 tuổi, người nhà bày văn phòng phẩm, ấn triện, bàn tính... trên giường cho bé chọn để dự đoán chí hướng và tiền đồ, nghi lễ đó gọi là:",
+        options: [
+          { key: "A", cn: "满月宴", vi: "Tiệc đầy tháng" },
+          { key: "B", cn: "抓周", vi: "Trảo chu (Lễ thôi nôi bốc đồ vật)" },
+          { key: "C", cn: "百日宴", vi: "Tiệc đầy 100 ngày" },
+          { key: "D", cn: "抓岁", vi: "Trảo tuế" }
+        ],
+        ans: "B",
+        exp: "Nghi lễ thử tài, đoán tương lai cho trẻ tròn 1 tuổi (thôi nôi) trong phong tục truyền thống Trung Quốc gọi là “Trảo chu” (抓周)."
+      },
+      {
+        id: "5-10", topic: 5, origNum: 10,
+        qCn: "婚礼期间家家中贴红色或金色的双喜字（囍），表达的吉祥寓意是：",
+        qVi: "Trong dịp hôn lễ, các gia đình dán chữ Song Hỷ (囍) màu đỏ hoặc vàng kim, thể hiện ngụ ý tốt lành gì?",
+        options: [
+          { key: "A", cn: "寿比南山", vi: "Thọ tỷ Nam Sơn" },
+          { key: "B", cn: "双喜临门、大吉大利", vi: "Song hỷ lâm môn, đại cát đại lợi" },
+          { key: "C", cn: "风调雨顺", vi: "Mưa thuận gió hòa" },
+          { key: "D", cn: "年年有余", vi: "Niên niên hữu dư" }
+        ],
+        ans: "B",
+        exp: "Chữ Song Hỷ (囍 - hai chữ Hỷ ghép lại) tượng trưng cho niềm vui nhân đôi (nhà trai và nhà gái cùng có hỷ), song hỷ lâm môn, đại cát đại lợi."
+      },
+      {
+        id: "5-11", topic: 5, origNum: 11,
+        qCn: "中国北方人在春节期间通常吃什么？",
+        qVi: "Người miền Bắc Trung Quốc thường ăn món gì vào dịp Tết Nguyên Đán?",
+        options: [
+          { key: "A", cn: "粽子", vi: "Bánh ú (bánh chưng)" },
+          { key: "B", cn: "月饼", vi: "Bánh trung thu" },
+          { key: "C", cn: "饺子", vi: "Sủi cảo (bánh chẻo)" },
+          { key: "D", cn: "元宵", vi: "Bánh trôi tàu (nguyên tiêu)" }
+        ],
+        ans: "C",
+        exp: "Người miền Bắc Trung Quốc có tục ăn sủi cảo (饺子) vào đêm Giao thừa và dịp Tết Nguyên Đán vì hình dáng giống thỏi bạc và mang ý nghĩa “giao thời” (更岁交子)."
+      },
+      {
+        id: "5-12", topic: 5, origNum: 12,
+        qCn: "元宵节是农历几月几日？",
+        qVi: "Tết Nguyên Tiêu là ngày mùng mấy tháng mấy âm lịch?",
+        options: [
+          { key: "A", cn: "正月初一", vi: "Mùng 1 tháng Giêng" },
+          { key: "B", cn: "正月十五", vi: "Rằm tháng Giêng (15/1 âm lịch)" },
+          { key: "C", cn: "五月初五", vi: "Mùng 5 tháng 5" },
+          { key: "D", cn: "八月十五", vi: "Rằm tháng 8 (15/8 âm lịch)" }
+        ],
+        ans: "B",
+        exp: "Tết Nguyên Tiêu (元宵节) diễn ra vào ngày Rằm tháng Giêng âm lịch (正月十五), là đêm trăng tròn đầu tiên của năm mới."
+      },
+      {
+        id: "5-13", topic: 5, origNum: 13,
+        qCn: "元宵节期间，人们通常进行什么活动？",
+        qVi: "Vào dịp Tết Nguyên Tiêu, mọi người thường tổ chức hoạt động gì?",
+        options: [
+          { key: "A", cn: "扫墓", vi: "Tảo mộ" },
+          { key: "B", cn: "赛龙舟", vi: "Đua thuyền rồng" },
+          { key: "C", cn: "赏花灯、猜灯谜", vi: "Ngắm đèn hoa đăng, đoán câu đố đèn lồng" },
+          { key: "D", cn: "放风筝", vi: "Thả diều" }
+        ],
+        ans: "C",
+        exp: "Các hoạt động đặc trưng nhất của Tết Nguyên Tiêu là ăn bánh trôi (元宵/汤圆), ngắm hoa đăng (赏花灯) và đoán câu đố trên đèn lồng (猜灯谜)."
+      },
+      {
+        id: "5-14", topic: 5, origNum: 14,
+        qCn: "川菜最突出的味道特点是什么？",
+        qVi: "Đặc điểm hương vị nổi bật nhất của ẩm thực Tứ Xuyên (Xuyên thái) là gì?",
+        options: [
+          { key: "A", cn: "酸甜", vi: "Chua ngọt" },
+          { key: "B", cn: "麻辣", vi: "Cay tê (mà là)" },
+          { key: "C", cn: "特麻", vi: "Siêu tê" },
+          { key: "D", cn: "特辣", vi: "Siêu cay" }
+        ],
+        ans: "B",
+        exp: "Ẩm thực Tứ Xuyên nổi tiếng với vị “cay tê” (麻辣) đặc trưng kết hợp từ ớt và hạt tiêu Tứ Xuyên (hoa tiêu)."
+      },
+      {
+        id: "5-15", topic: 5, origNum: 15,
+        qCn: "粤菜的主要特点是什么？",
+        qVi: "Đặc điểm chính của ẩm thực Quảng Đông (Việt thái) là gì?",
+        options: [
+          { key: "A", cn: "味道浓重", vi: "Hương vị đậm đặc, nồng nặc" },
+          { key: "B", cn: "以辛辣为主", vi: "Lấy vị cay nồng làm chủ đạo" },
+          { key: "C", cn: "口味清淡，讲究鲜嫩", vi: "Khẩu vị thanh đạm, chú trọng độ tươi ngon mềm ngọt" },
+          { key: "D", cn: "以面食为主", vi: "Lấy đồ ăn làm từ bột mì làm chính" }
+        ],
+        ans: "C",
+        exp: "Ẩm thực Quảng Đông nổi tiếng với phong cách thanh đạm, giữ trọn độ tươi sống, mềm ngọt tự nhiên của nguyên liệu (清淡、鲜嫩)."
+      },
+
+      // ==================== CHỦ ĐỀ 6 (10 CÂU: 1-8, 10-11) ====================
+      {
+        id: "6-1", topic: 6, origNum: 1,
+        qCn: "中国文学中最早成形的文学体裁是什么？",
+        qVi: "Thể loại văn học hình thành sớm nhất trong văn học Trung Quốc là gì?",
+        options: [
+          { key: "A", cn: "散文", vi: "Tản văn" },
+          { key: "B", cn: "诗歌", vi: "Thơ ca" },
+          { key: "C", cn: "戏曲", vi: "Hý khúc (kịch hát)" },
+          { key: "D", cn: "小说", vi: "Tiểu thuyết" }
+        ],
+        ans: "B",
+        exp: "Thơ ca (诗歌) là thể loại văn học ra đời và định hình sớm nhất trong lịch sử văn học Trung Quốc."
+      },
+      {
+        id: "6-2", topic: 6, origNum: 2,
+        qCn: "《诗经》一共收录了多少篇诗歌？",
+        qVi: "“Kinh Thi” sưu tập tổng cộng bao nhiêu bài thơ?",
+        options: [
+          { key: "A", cn: "300篇", vi: "300 bài" },
+          { key: "B", cn: "2000篇", vi: "2000 bài" },
+          { key: "C", cn: "305篇", vi: "305 bài" },
+          { key: "D", cn: "1400篇", vi: "1400 bài" }
+        ],
+        ans: "C",
+        exp: "“Kinh Thi” (《诗经》) gồm 305 bài thơ từ đầu thời Tây Chu đến giữa thời Xuân Thu (nên thường được gọi ước lệ là “Thi tam bách”)."
+      },
+      {
+        id: "6-3", topic: 6, origNum: 3,
+        qCn: "《诗经》按照音乐和内容可以分为哪三类？",
+        qVi: "“Kinh Thi” căn cứ theo âm nhạc và nội dung có thể chia thành ba loại nào?",
+        options: [
+          { key: "A", cn: "风、雅、颂", vi: "Phong, Nhã, Tụng" },
+          { key: "B", cn: "诗、词、曲", vi: "Thi, Từ, Khúc" },
+          { key: "C", cn: "经、史、子", vi: "Kinh, Sử, Tử" },
+          { key: "D", cn: "赋、比、兴", vi: "Phú, Tỷ, Hứng" }
+        ],
+        ans: "A",
+        exp: "“Kinh Thi” chia làm 3 phần về nội dung/âm nhạc là Phong (Quốc phong), Nhã (Đại nhã, Tiểu nhã), Tụng (Chu tụng, Lỗ tụng, Thương tụng). Còn Phú, Tỷ, Hứng là thủ pháp nghệ thuật."
+      },
+      {
+        id: "6-4", topic: 6, origNum: 4,
+        qCn: "唐代哪位诗人被尊称为“诗仙”？",
+        qVi: "Nhà thơ nào thời Đường được tôn xưng là “Thi Tiên”?",
+        options: [
+          { key: "A", cn: "李白", vi: "Lý Bạch" },
+          { key: "B", cn: "杜甫", vi: "Đỗ Phủ" },
+          { key: "C", cn: "白居易", vi: "Bạch Cư Dị" },
+          { key: "D", cn: "辛弃疾", vi: "Tân Khí Tật" }
+        ],
+        ans: "A",
+        exp: "Lý Bạch (李白) với phong cách thơ lãng mạn, phóng khoáng, bay bổng được người đời tôn xưng là “Thi Tiên” (诗仙)."
+      },
+      {
+        id: "6-5", topic: 6, origNum: 5,
+        qCn: "唐代哪位诗人被尊称为“诗圣”？",
+        qVi: "Nhà thơ nào thời Đường được tôn xưng là “Thi Thánh”?",
+        options: [
+          { key: "A", cn: "李白", vi: "Lý Bạch" },
+          { key: "B", cn: "王维", vi: "Vương Duy" },
+          { key: "C", cn: "白居易", vi: "Bạch Cư Dị" },
+          { key: "D", cn: "杜甫", vi: "Đỗ Phủ" }
+        ],
+        ans: "D",
+        exp: "Đỗ Phủ (杜甫) với phong cách hiện thực sâu sắc, phản ánh nỗi đau thời cuộc và lòng yêu nước thương dân được tôn xưng là “Thi Thánh” (诗圣)."
+      },
+      {
+        id: "6-6", topic: 6, origNum: 6,
+        qCn: "根据课文，散文与韵文、骈文相比，主要有什么特点？",
+        qVi: "Theo bài học, tản văn so với vận văn và biền văn thì có đặc điểm chính nào?",
+        options: [
+          { key: "A", cn: "必须押韵", vi: "Bắt buộc phải gieo vần" },
+          { key: "B", cn: "每句必须有四个字", vi: "Mỗi câu bắt buộc phải có 4 chữ" },
+          { key: "C", cn: "只描写神话故事", vi: "Chỉ miêu tả các câu chuyện thần thoại" },
+          { key: "D", cn: "不重押韵、不重排偶", vi: "Không chú trọng gieo vần, không chú trọng biền ngẫu (đối xứng)" }
+        ],
+        ans: "D",
+        exp: "Tản văn (散文) là lối văn xuôi tự do, không bị gò bó bởi niêm luật gieo vần như vận văn hay câu chữ đối xứng như biền văn."
+      },
+      {
+        id: "6-7", topic: 6, origNum: 7,
+        qCn: "中国古代著名史书《史记》的作者是谁？",
+        qVi: "Tác giả của bộ sử nổi tiếng Trung Quốc cổ đại “Sử Ký” là ai?",
+        options: [
+          { key: "A", cn: "庄子", vi: "Trang Tử" },
+          { key: "B", cn: "司马迁", vi: "Tư Mã Thiên" },
+          { key: "C", cn: "韩愈", vi: "Hàn Dũ" },
+          { key: "D", cn: "张岱", vi: "Trương Đại" }
+        ],
+        ans: "B",
+        exp: "“Sử Ký” (《史记》) do sử gia Tư Mã Thiên (司马迁) thời Tây Hán biên soạn, là bộ thông sử kỷ truyện đầu tiên của Trung Quốc."
+      },
+      {
+        id: "6-8", topic: 6, origNum: 8,
+        qCn: "《西游记》的作者是谁？",
+        qVi: "Tác giả của tiểu thuyết “Tây Du Ký” là ai?",
+        options: [
+          { key: "A", cn: "蒲松龄", vi: "Bồ Tùng Linh" },
+          { key: "B", cn: "罗贯中", vi: "La Quán Trung" },
+          { key: "C", cn: "吴承恩", vi: "Ngô Thừa Ân" },
+          { key: "D", cn: "施耐庵", vi: "Thi Nại Am" }
+        ],
+        ans: "C",
+        exp: "“Tây Du Ký” do Ngô Thừa Ân (吴承恩) đời Minh sáng tác. (La Quán Trung viết Tam Quốc Diễn Nghĩa; Thi Nại Am viết Thủy Hử; Bồ Tùng Linh viết Liêu Trai Chí Dị)."
+      },
+      {
+        id: "6-10", topic: 6, origNum: 10,
+        qCn: "《诗经》是中国文学史上的哪一部作品？",
+        qVi: "“Kinh Thi” là tác phẩm giữ vị trí gì trong lịch sử văn học Trung Quốc?",
+        options: [
+          { key: "A", cn: "中国第一部诗歌总集", vi: "Tổng tập thơ ca đầu tiên của Trung Quốc" },
+          { key: "B", cn: "中国第一部历史小说", vi: "Tiểu thuyết lịch sử đầu tiên của Trung Quốc" },
+          { key: "C", cn: "中国第一部散文总集", vi: "Tổng tập tản văn đầu tiên của Trung Quốc" },
+          { key: "D", cn: "中国第一部戏曲作品", vi: "Tác phẩm hý khúc đầu tiên của Trung Quốc" }
+        ],
+        ans: "A",
+        exp: "“Kinh Thi” (《诗经》) là tổng tập thơ ca đầu tiên của Trung Quốc, mở đầu cho truyền thống hiện thực chủ nghĩa trong văn học Trung Hoa."
+      },
+      {
+        id: "6-11", topic: 6, origNum: 11,
+        qCn: "《孔雀东南飞》被称为什么？",
+        qVi: "Tác phẩm “Khổng tước đông nam phi” được gọi là gì?",
+        options: [
+          { key: "A", cn: "中国第一首长篇抒情诗", vi: "Bài thơ trữ tình trường thiên đầu tiên của Trung Quốc" },
+          { key: "B", cn: "中国第一首长篇叙事诗", vi: "Bài thơ tự sự trường thiên đầu tiên của Trung Quốc" },
+          { key: "C", cn: "中国第一首五言律诗", vi: "Bài thơ ngũ ngôn luật thi đầu tiên của Trung Quốc" },
+          { key: "D", cn: "中国第一首七言古诗", vi: "Bài thơ thất ngôn cổ thi đầu tiên của Trung Quốc" }
+        ],
+        ans: "B",
+        exp: "“Khổng tước đông nam phi” (《孔雀东南飞》) là bài thơ tự sự trường thiên đầu tiên và dài nhất trong văn học cổ đại Trung Quốc (gồm 357 câu)."
+      },
+
+      // ==================== CHỦ ĐỀ 7 (11 CÂU: 1-8, 10-12) ====================
+      {
+        id: "7-1", topic: 7, origNum: 1,
+        qCn: "中国古代哪位书法家被尊为“书圣”？",
+        qVi: "Nhà thư pháp nào thời Trung Quốc cổ đại được tôn là “Thư Thánh”?",
+        options: [
+          { key: "A", cn: "王羲之", vi: "Vương Hy Chi" },
+          { key: "B", cn: "苏轼", vi: "Tô Thức" },
+          { key: "C", cn: "顾恺之", vi: "Cố Khải Chi" },
+          { key: "D", cn: "柳公权", vi: "Liễu Công Quyền" }
+        ],
+        ans: "A",
+        exp: "Vương Hy Chi (王羲之) thời Đông Tấn, tác giả của “Lan Đình Tập Tự”, được hậu thế tôn xưng là “Thư Thánh” (书圣)."
+      },
+      {
+        id: "7-2", topic: 7, origNum: 2,
+        qCn: "以下哪一个属于中国四大石窟？",
+        qVi: "Địa danh nào dưới đây thuộc Tứ đại thạch quật (bốn hang đá nghệ thuật lớn) của Trung Quốc?",
+        options: [
+          { key: "A", cn: "北京天坛", vi: "Thiên Đàn Bắc Kinh" },
+          { key: "B", cn: "敦煌莫高窟", vi: "Hang Mạc Cao Đôn Hoàng" },
+          { key: "C", cn: "北京故宫", vi: "Cố Cung Bắc Kinh" },
+          { key: "D", cn: "承德避暑山庄", vi: "Tị Thử Sơn Trang Thừa Đức" }
+        ],
+        ans: "B",
+        exp: "Tứ đại thạch quật Trung Quốc gồm: Hang Mạc Cao (Đôn Hoàng, Cam Túc), Hang Vân Cương (Sơn Tây), Hang Long Môn (Hà Nam) và Hang Mạch Tích Sơn (Cam Túc)."
+      },
+      {
+        id: "7-3", topic: 7, origNum: 3,
+        qCn: "从内容上看，中国画主要分为哪三大类？",
+        qVi: "Xét về mặt nội dung đề tài, hội họa Trung Quốc (Quốc họa) chủ yếu chia thành ba loại lớn nào?",
+        options: [
+          { key: "A", cn: "书法、音乐、舞蹈", vi: "Thư pháp, âm nhạc, vũ đạo" },
+          { key: "B", cn: "剪纸、刺绣、泥塑", vi: "Cắt giấy, thêu thùa, nặn tượng đất" },
+          { key: "C", cn: "人物画、山水画、花鸟画", vi: "Tranh nhân vật, tranh sơn thủy, tranh hoa điểu" },
+          { key: "D", cn: "宫殿、寺庙、园林", vi: "Cung điện, chùa chiền, vườn cảnh" }
+        ],
+        ans: "C",
+        exp: "Theo đề tài nội dung, hội họa truyền thống Trung Quốc chia làm 3 dòng chính: Tranh Nhân vật (人物画), Tranh Sơn thủy (山水画) và Tranh Hoa điểu (花鸟画)."
+      },
+      {
+        id: "7-4", topic: 7, origNum: 4,
+        qCn: "根据教材，中国传统音乐的三大主要来源是什么？",
+        qVi: "Theo giáo trình, ba nguồn gốc chính của âm nhạc truyền thống Trung Quốc là gì?",
+        options: [
+          { key: "A", cn: "中原音乐、四域音乐、外国音乐", vi: "Âm nhạc Trung Nguyên, âm nhạc Tứ Vực, âm nhạc nước ngoài" },
+          { key: "B", cn: "京剧、民歌、舞蹈", vi: "Kinh kịch, dân ca, vũ đạo" },
+          { key: "C", cn: "书法、绘画、篆刻", vi: "Thư pháp, hội họa, triện khắc" },
+          { key: "D", cn: "琴、棋、书、画", vi: "Cầm, kỳ, thi, họa" }
+        ],
+        ans: "A",
+        exp: "Âm nhạc truyền thống Trung Quốc được hình thành và dung hợp từ 3 nguồn chính: Âm nhạc Trung Nguyên, Âm nhạc Tứ Vực (các dân tộc biên cương) và Âm nhạc ngoại quốc."
+      },
+      {
+        id: "7-5", topic: 7, origNum: 5,
+        qCn: "中国现存规模最大、最完整的宫殿建筑群是什么？",
+        qVi: "Quần thể kiến trúc cung điện có quy mô lớn nhất và bảo tồn nguyên vẹn nhất hiện còn ở Trung Quốc là gì?",
+        options: [
+          { key: "A", cn: "北京故宫", vi: "Cố Cung Bắc Kinh (Tử Cấm Thành)" },
+          { key: "B", cn: "苏州园林", vi: "Viên lâm Tô Châu" },
+          { key: "C", cn: "北京天坛", vi: "Thiên Đàn Bắc Kinh" },
+          { key: "D", cn: "南禅寺", vi: "Chùa Nam Thiền" }
+        ],
+        ans: "A",
+        exp: "Cố Cung Bắc Kinh (Tử Cấm Thành) là quần thể kiến trúc cung điện bằng gỗ lớn nhất và hoàn chỉnh nhất thế giới hiện nay."
+      },
+      {
+        id: "7-6", topic: 7, origNum: 6,
+        qCn: "北京民居的住宅基本样式是什么？",
+        qVi: "Kiểu nhà ở dân gian cơ bản của người dân Bắc Kinh là gì?",
+        options: [
+          { key: "A", cn: "土楼", vi: "Thổ lâu" },
+          { key: "B", cn: "蒙古包", vi: "Lều Mông Cổ" },
+          { key: "C", cn: "窑洞", vi: "Diêu động (nhà hang đất)" },
+          { key: "D", cn: "四合院", vi: "Tứ hợp viện" }
+        ],
+        ans: "D",
+        exp: "Tứ hợp viện (四合院 - kiến trúc sân trong khép kín bốn phía) là kiểu nhà ở dân gian tiêu biểu nhất của Bắc Kinh."
+      },
+      {
+        id: "7-7", topic: 7, origNum: 7,
+        qCn: "中国南方的土楼也被称为什么？",
+        qVi: "Kiến trúc Thổ lâu ở miền Nam Trung Quốc còn được gọi là gì?",
+        options: [
+          { key: "A", cn: "窑洞", vi: "Diêu động" },
+          { key: "B", cn: "四合院", vi: "Tứ hợp viện" },
+          { key: "C", cn: "土围子", vi: "Thổ vi tử" },
+          { key: "D", cn: "蒙古包", vi: "Lều Mông Cổ" }
+        ],
+        ans: "C",
+        exp: "Thổ lâu (đặc biệt là Thổ lâu Phúc Kiến của người Khách Gia) có tường đất nện dày kiên cố như pháo đài nên còn được gọi là “Thổ vi tử” (土围子)."
+      },
+      {
+        id: "7-8", topic: 7, origNum: 8,
+        qCn: "中国古代皇帝每年在哪个地方祭天，祈求风调雨顺、天下太平？",
+        qVi: "Các hoàng đế Trung Quốc cổ đại hằng năm tế trời ở nơi nào để cầu mong mưa thuận gió hòa, thiên hạ thái bình?",
+        options: [
+          { key: "A", cn: "地坛", vi: "Địa Đàn" },
+          { key: "B", cn: "天坛", vi: "Thiên Đàn" },
+          { key: "C", cn: "日坛", vi: "Nhật Đàn" },
+          { key: "D", cn: "月坛", vi: "Nguyệt Đàn" }
+        ],
+        ans: "B",
+        exp: "Thiên Đàn (天坛) ở Bắc Kinh là nơi các hoàng đế nhà Minh và nhà Thanh cử hành nghi lễ tế trời cầu mùa màng bội thu."
+      },
+      {
+        id: "7-10", topic: 7, origNum: 10,
+        qCn: "中国传统建筑主要使用什么材料作为建筑材料？",
+        qVi: "Kiến trúc truyền thống Trung Quốc chủ yếu sử dụng vật liệu gì làm vật liệu xây dựng?",
+        options: [
+          { key: "A", cn: "玻璃", vi: "Thủy tinh / kính" },
+          { key: "B", cn: "钢铁", vi: "Sắt thép" },
+          { key: "C", cn: "混凝土", vi: "Bê tông" },
+          { key: "D", cn: "木材", vi: "Gỗ" }
+        ],
+        ans: "D",
+        exp: "Kiến trúc cổ truyền Trung Quốc lấy kết cấu khung gỗ (木材) làm chủ đạo với hệ thống mộng ngàm và đấu củng tinh xảo."
+      },
+      {
+        id: "7-11", topic: 7, origNum: 11,
+        qCn: "中国书法离不开“文房四宝”，以下哪一项属于“文房四宝”？",
+        qVi: "Thư pháp Trung Quốc không thể tách rời “Văn phòng tứ bảo”, phương án nào sau đây là “Văn phòng tứ bảo”?",
+        options: [
+          { key: "A", cn: "纸、墨、笔、砚", vi: "Giấy, mực, bút, nghiên" },
+          { key: "B", cn: "纸、墨、笔、研", vi: "Giấy, mực, bút, nghiên (viết sai chữ Hán)" },
+          { key: "C", cn: "纸、墨、刀、砚", vi: "Giấy, mực, dao, nghiên" },
+          { key: "D", cn: "纸、墨、刃、砚", vi: "Giấy, mực, lưỡi dao, nghiên" }
+        ],
+        ans: "A",
+        exp: "“Văn phòng tứ bảo” (文房四宝) gồm: Bút (笔), Mực (墨), Giấy (纸), Nghiên (砚 - có bộ Thạch 石 bên trái)."
+      },
+      {
+        id: "7-12", topic: 7, origNum: 12,
+        qCn: "木版年画于哪一年被列入第一批中国国家级非物质文化遗产名录？",
+        qVi: "Tranh Tết khắc gỗ (Mộc bản niên họa) được đưa vào danh sách Di sản văn hóa phi vật thể cấp quốc gia đợt 1 của Trung Quốc vào năm nào?",
+        options: [
+          { key: "A", cn: "2011年", vi: "Năm 2011" },
+          { key: "B", cn: "2001年", vi: "Năm 2001" },
+          { key: "C", cn: "2006年", vi: "Năm 2006" },
+          { key: "D", cn: "2016年", vi: "Năm 2016" }
+        ],
+        ans: "C",
+        exp: "Năm 2006, Quốc vụ viện Trung Quốc công bố danh sách Di sản văn hóa phi vật thể cấp quốc gia đợt 1, trong đó có Tranh Tết khắc gỗ (木版年画)."
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'cn_guoqing_quiz_v2';
+
+    let state = {
+      mode: 'practice',           // 'practice' | 'fill' | 'exam'
+      activeTopic: 'all',         // 'all' | 1..7 | 'wrong'
+      isShuffled: false,
+      showGlobalTrans: true,
+      singleTransOverride: null,  // boolean | null
+      currentIndex: 0,
+      filteredQuestions: [...QUESTIONS],
+      // Practice answers: { [qId]: 'A' | 'B' | 'C' | 'D' }
+      practiceAnswers: {},
+      // Fill-in-the-blank answers: { [qId]: { text: string, isCorrect: boolean, revealed?: boolean } }
+      fillAnswers: {},
+      fillHintVisible: false,
+      // Wrong question IDs history: ['1-2', ...]
+      wrongHistory: [],
+      // Exam state
+      examAnswers: {},
+      examSubmitted: false,
+      examSeconds: 0
+    };
+
+    let timerInterval = null;
+
+    // Load saved progress from localStorage
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cn_guoqing_quiz_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.practiceAnswers = parsed.practiceAnswers || {};
+          state.fillAnswers = parsed.fillAnswers || {};
+          state.wrongHistory = parsed.wrongHistory || [];
+          state.showGlobalTrans = parsed.showGlobalTrans !== undefined ? parsed.showGlobalTrans : true;
+        }
+      } catch (e) {
+        console.warn('Không thể tải tiến độ từ localStorage:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practiceAnswers: state.practiceAnswers,
+          fillAnswers: state.fillAnswers,
+          wrongHistory: state.wrongHistory,
+          showGlobalTrans: state.showGlobalTrans
+        }));
+      } catch (e) {
+        console.warn('Không thể lưu tiến độ vào localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // FILTERING & SHUFFLING
+    // =========================================================================
+    function applyFilterAndOrder(resetIdx = true) {
+      let list = [];
+      if (state.activeTopic === 'all') {
+        list = [...QUESTIONS];
+      } else if (state.activeTopic === 'wrong') {
+        list = QUESTIONS.filter(q => state.wrongHistory.includes(q.id));
+      } else {
+        list = QUESTIONS.filter(q => q.topic === state.activeTopic);
+      }
+
+      if (state.isShuffled) {
+        // Fisher-Yates shuffle
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+
+      state.filteredQuestions = list;
+      if (resetIdx) {
+        state.currentIndex = 0;
+      } else if (state.currentIndex >= list.length) {
+        state.currentIndex = Math.max(0, list.length - 1);
+      }
+      state.singleTransOverride = null;
+      state.fillHintVisible = false;
+    }
+
+    function selectTopic(topicId) {
+      if (state.mode === 'exam' && !state.examSubmitted && Object.keys(state.examAnswers).length > 0) {
+        restartExam(false);
+      }
+      state.activeTopic = topicId;
+      applyFilterAndOrder(true);
+      if (state.mode === 'exam') {
+        startExamTimer();
+      }
+      renderAll();
+    }
+
+    function toggleShuffle() {
+      state.isShuffled = !state.isShuffled;
+      const btn = document.getElementById('btn-shuffle');
+      const lbl = document.getElementById('shuffle-label');
+      if (state.isShuffled) {
+        btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-800');
+        lbl.textContent = 'Đang trộn';
+      } else {
+        btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-800');
+        lbl.textContent = 'Trộn ngẫu nhiên';
+      }
+      applyFilterAndOrder(true);
+      renderAll();
+    }
+
+    // =========================================================================
+    // MODE SWITCHING & EXAM TIMER
+    // =========================================================================
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.singleTransOverride = null;
+      state.fillHintVisible = false;
+
+      const btnPrac = document.getElementById('btn-mode-practice');
+      const btnFill = document.getElementById('btn-mode-fill');
+      const btnExam = document.getElementById('btn-mode-exam');
+      const examBanner = document.getElementById('exam-banner');
+      const examResult = document.getElementById('exam-result-card');
+
+      const inactiveClass = 'px-2.5 sm:px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900';
+      const activeClass = 'px-2.5 sm:px-3 py-1.5 rounded-lg transition-all bg-white text-red-700 shadow-sm font-semibold';
+
+      btnPrac.className = inactiveClass;
+      btnFill.className = inactiveClass;
+      btnExam.className = inactiveClass;
+
+      if (newMode === 'practice') {
+        stopExamTimer();
+        btnPrac.className = activeClass;
+        examBanner.classList.add('hidden');
+        examResult.classList.add('hidden');
+      } else if (newMode === 'fill') {
+        stopExamTimer();
+        btnFill.className = activeClass;
+        examBanner.classList.add('hidden');
+        examResult.classList.add('hidden');
+      } else {
+        btnExam.className = activeClass;
+        examBanner.classList.remove('hidden');
+        examResult.classList.add('hidden');
+
+        if (state.activeTopic === 'wrong') {
+          state.activeTopic = 'all';
+          applyFilterAndOrder(true);
+        }
+        restartExam(false);
+      }
+      renderAll();
+    }
+
+    function startExamTimer() {
+      stopExamTimer();
+      state.examSeconds = 0;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        state.examSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopExamTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('exam-timer').textContent = formatTime(state.examSeconds);
+    }
+
+    function restartExam(shouldRender = true) {
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      state.currentIndex = 0;
+      document.getElementById('exam-result-card').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.remove('hidden');
+      document.getElementById('btn-restart-exam').classList.add('hidden');
+      startExamTimer();
+      if (shouldRender) renderAll();
+    }
+
+    function submitExam() {
+      stopExamTimer();
+      state.examSubmitted = true;
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      document.getElementById('btn-restart-exam').classList.remove('hidden');
+
+      const total = state.filteredQuestions.length;
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+
+      // Per-topic stats
+      const topicStats = {};
+      for (let t = 1; t <= 7; t++) {
+        topicStats[t] = { total: 0, correct: 0 };
+      }
+
+      state.filteredQuestions.forEach(q => {
+        topicStats[q.topic].total++;
+        const userAns = state.examAnswers[q.id];
+        if (!userAns) {
+          blank++;
+        } else if (userAns === q.ans) {
+          correct++;
+          topicStats[q.topic].correct++;
+        } else {
+          wrong++;
+          if (!state.wrongHistory.includes(q.id)) {
+            state.wrongHistory.push(q.id);
+          }
+        }
+      });
+
+      saveProgress();
+
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+      document.getElementById('result-headline').textContent = `Điểm số: ${score10} / 10 (${correct}/${total} câu)`;
+      document.getElementById('result-subtext').textContent = `Thời gian hoàn thành: ${formatTime(state.examSeconds)}`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-blank').textContent = blank;
+
+      // Render topic breakdown
+      const breakdownGrid = document.getElementById('topic-breakdown-grid');
+      breakdownGrid.innerHTML = '';
+      for (let t = 1; t <= 7; t++) {
+        if (topicStats[t].total === 0) continue;
+        const tObj = TOPICS.find(item => item.id === t);
+        const pct = Math.round((topicStats[t].correct / topicStats[t].total) * 100);
+        breakdownGrid.innerHTML += `
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+            <div class="text-xs font-semibold text-slate-700 truncate">${tObj.short}</div>
+            <div class="flex items-center justify-between mt-1.5">
+              <span class="text-sm font-bold text-slate-900">${topicStats[t].correct}/${topicStats[t].total}</span>
+              <span class="text-xs font-semibold ${pct >= 70 ? 'text-emerald-600' : 'text-amber-600'}">${pct}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full mt-1.5 overflow-hidden">
+              <div class="h-full ${pct >= 70 ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('exam-result-card').classList.remove('hidden');
+      renderAll();
+    }
+
+    // =========================================================================
+    // TRANSLATION TOGGLES & TEXT-TO-SPEECH
+    // =========================================================================
+    function toggleGlobalTranslation() {
+      state.showGlobalTrans = !state.showGlobalTrans;
+      state.singleTransOverride = null;
+      saveProgress();
+      updateGlobalTransButton();
+      renderQuestion();
+    }
+
+    function updateGlobalTransButton() {
+      const btn = document.getElementById('btn-toggle-trans');
+      const lbl = document.getElementById('trans-label');
+      if (state.showGlobalTrans) {
+        btn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100';
+        lbl.textContent = 'Ẩn dịch Việt';
+      } else {
+        btn.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+        lbl.textContent = 'Hiện dịch Việt';
+      }
+    }
+
+    function toggleSingleTranslation() {
+      const currentEffective = state.singleTransOverride !== null ? state.singleTransOverride : state.showGlobalTrans;
+      state.singleTransOverride = !currentEffective;
+      renderQuestion();
+    }
+
+    function speakQuestion() {
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(q.qCn);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCanonicalAnswer() {
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q || !('speechSynthesis' in window)) return;
+      const correctOpt = q.options.find(o => o.key === q.ans);
+      if (!correctOpt) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(correctOpt.cn);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // FILL-IN-THE-BLANK LOGIC & SMART NORMALIZATION
+    // =========================================================================
+    function normalizeAnswerString(str) {
+      if (!str) return '';
+      return str
+        .toLowerCase()
+        .trim()
+        // Remove Chinese & English punctuation, quotes, brackets, spaces
+        .replace(/[\s，。、；：“”‘’《》【】（）()\-—·.,;:!?"'\/\\]+/g, '')
+        // Normalize common tone marks if user types accented pinyin
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function getCanonicalOption(q) {
+      return q.options.find(o => o.key === q.ans) || q.options[0];
+    }
+
+    function checkFillAnswer() {
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q) return;
+      const inputEl = document.getElementById('fill-input');
+      const rawVal = inputEl.value.trim();
+      if (!rawVal) {
+        inputEl.focus();
+        return;
+      }
+
+      const normUser = normalizeAnswerString(rawVal);
+      const canonicalOpt = getCanonicalOption(q);
+      const extra = FILL_EXTRA[q.id] || { pinyin: '', alts: [] };
+
+      const validPool = [
+        canonicalOpt.cn,
+        extra.pinyin,
+        ...(extra.alts || [])
+      ].map(normalizeAnswerString).filter(Boolean);
+
+      const isCorrect = validPool.includes(normUser);
+
+      state.fillAnswers[q.id] = {
+        text: rawVal,
+        isCorrect: isCorrect,
+        revealed: false
+      };
+
+      if (!isCorrect) {
+        if (!state.wrongHistory.includes(q.id)) {
+          state.wrongHistory.push(q.id);
+        }
+      } else {
+        state.wrongHistory = state.wrongHistory.filter(id => id !== q.id);
+      }
+
+      saveProgress();
+      renderAll();
+    }
+
+    function revealFillAnswer() {
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q) return;
+      const canonicalOpt = getCanonicalOption(q);
+      state.fillAnswers[q.id] = {
+        text: state.fillAnswers[q.id]?.text || '',
+        isCorrect: false,
+        revealed: true
+      };
+      if (!state.wrongHistory.includes(q.id)) {
+        state.wrongHistory.push(q.id);
+      }
+      saveProgress();
+      renderAll();
+    }
+
+    function clearFillCurrent() {
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q) return;
+      delete state.fillAnswers[q.id];
+      state.fillHintVisible = false;
+      saveProgress();
+      renderAll();
+      setTimeout(() => {
+        const inputEl = document.getElementById('fill-input');
+        if (inputEl) {
+          inputEl.value = '';
+          inputEl.focus();
+        }
+      }, 20);
+    }
+
+    function toggleFillHint() {
+      state.fillHintVisible = !state.fillHintVisible;
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // ANSWER SELECTION & NAVIGATION
+    // =========================================================================
+    function selectOption(optKey) {
+      if (state.mode === 'fill') return;
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q) return;
+
+      if (state.mode === 'practice') {
+        state.practiceAnswers[q.id] = optKey;
+        if (optKey !== q.ans) {
+          if (!state.wrongHistory.includes(q.id)) {
+            state.wrongHistory.push(q.id);
+          }
+        } else {
+          // Remove from wrongHistory if answered correctly
+          state.wrongHistory = state.wrongHistory.filter(id => id !== q.id);
+        }
+        saveProgress();
+      } else {
+        // Exam mode
+        if (state.examSubmitted) return;
+        state.examAnswers[q.id] = optKey;
+      }
+
+      renderAll();
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < state.filteredQuestions.length) {
+        state.currentIndex = idx;
+        state.singleTransOverride = null;
+        state.fillHintVisible = false;
+        renderAll();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        jumpToQuestion(state.currentIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.filteredQuestions.length - 1) {
+        jumpToQuestion(state.currentIndex + 1);
+      }
+    }
+
+    // Keyboard shortcuts (Ignore when typing inside text input!)
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') {
+        if (e.key === 'Enter' && state.mode === 'fill') {
+          e.preventDefault();
+          checkFillAnswer();
+        }
+        return;
+      }
+      if (e.key === 'ArrowLeft') prevQuestion();
+      if (e.key === 'ArrowRight') nextQuestion();
+      const keyUpper = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(keyUpper) && state.mode !== 'fill') {
+        selectOption(keyUpper);
+      }
+    });
+
+    // =========================================================================
+    // RENDERING UI
+    // =========================================================================
+    function renderTopicPills() {
+      const container = document.getElementById('topic-pills');
+      container.innerHTML = TOPICS.map(t => {
+        const isActive = state.activeTopic === t.id;
+        let countBadge = '';
+        if (t.id === 'wrong') {
+          countBadge = ` (${state.wrongHistory.length})`;
+        }
+        const activeClasses = isActive
+          ? 'bg-red-700 text-white border-red-700 shadow-xs font-semibold'
+          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 font-medium';
+
+        return `
+          <button onclick="selectTopic(${typeof t.id === 'string' ? `'${t.id}'` : t.id})"
+            class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm border transition-all ${activeClasses}">
+            ${t.short}${countBadge}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const list = state.filteredQuestions;
+      const container = document.getElementById('question-container');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-3">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Không có câu hỏi nào trong mục này!</h3>
+            <p class="text-sm text-slate-500 mt-1">Bạn hiện không có câu nào làm sai. Hãy tiếp tục ôn luyện các chủ đề khác nhé.</p>
+            <button onclick="selectTopic('all')" class="mt-5 px-5 py-2.5 bg-red-700 text-white rounded-xl text-sm font-semibold hover:bg-red-800 transition-colors">
+              Quay lại Tất cả 84 câu
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Restore standard card structure if it was replaced by empty state
+      if (!document.getElementById('q-text-cn')) {
+        location.reload();
+        return;
+      }
+
+      const q = list[state.currentIndex];
+      const topicObj = TOPICS.find(t => t.id === q.topic);
+      const showTrans = state.singleTransOverride !== null ? state.singleTransOverride : state.showGlobalTrans;
+
+      document.getElementById('q-topic-badge').textContent = topicObj ? topicObj.name : `Chủ đề ${q.topic}`;
+      document.getElementById('q-number-badge').textContent = `Câu ${state.currentIndex + 1}/${list.length} (Đề gốc: Câu ${q.origNum})`;
+      document.getElementById('q-text-cn').textContent = q.qCn;
+
+      const qViEl = document.getElementById('q-text-vi');
+      if (showTrans) {
+        qViEl.textContent = q.qVi;
+        qViEl.classList.remove('hidden');
+      } else {
+        qViEl.classList.add('hidden');
+      }
+
+      const optionsListEl = document.getElementById('options-list');
+      const fillAreaEl = document.getElementById('fill-in-area');
+      const expBox = document.getElementById('explanation-box');
+      const expIcon = document.getElementById('exp-icon');
+      const expTitle = document.getElementById('exp-title');
+
+      if (state.mode === 'fill') {
+        // ---- MODE 2: FILL-IN-THE-BLANK ----
+        optionsListEl.classList.add('hidden');
+        fillAreaEl.classList.remove('hidden');
+
+        const fillRecord = state.fillAnswers[q.id];
+        const canonicalOpt = getCanonicalOption(q);
+        const extra = FILL_EXTRA[q.id] || { pinyin: '', alts: [] };
+
+        const inputEl = document.getElementById('fill-input');
+        inputEl.value = fillRecord ? fillRecord.text : '';
+
+        // Reset input border classes
+        inputEl.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'border-rose-500', 'bg-rose-50/40', 'border-slate-300', 'bg-white');
+        if (fillRecord) {
+          if (fillRecord.isCorrect) {
+            inputEl.classList.add('border-emerald-500', 'bg-emerald-50/40');
+          } else {
+            inputEl.classList.add('border-rose-500', 'bg-rose-50/40');
+          }
+        } else {
+          inputEl.classList.add('border-slate-300', 'bg-white');
+        }
+
+        // Hint Box
+        const hintBox = document.getElementById('fill-hint-box');
+        if (state.fillHintVisible) {
+          const cleanChars = canonicalOpt.cn.replace(/[《》“”（）()、，。—\s]/g, '');
+          hintBox.classList.remove('hidden');
+          hintBox.innerHTML = `
+            <span><strong class="text-amber-800">Pinyin:</strong> <span class="font-mono text-slate-800">${extra.pinyin}</span></span>
+            <span><strong class="text-amber-800">Độ dài:</strong> ${cleanChars.length} ký tự</span>
+            <span><strong class="text-amber-800">Ký tự đầu:</strong> <span class="cn-text font-bold text-red-700">${cleanChars.charAt(0)}...</span></span>
+          `;
+        } else {
+          hintBox.classList.add('hidden');
+        }
+
+        // Canonical Answer & Explanation
+        const canonicalBox = document.getElementById('fill-canonical-box');
+        if (fillRecord) {
+          canonicalBox.classList.remove('hidden');
+          document.getElementById('fill-std-cn').textContent = canonicalOpt.cn;
+          document.getElementById('fill-std-pinyin').textContent = extra.pinyin;
+          document.getElementById('fill-std-vi').textContent = `Nghĩa tiếng Việt: ${canonicalOpt.vi}`;
+
+          if (fillRecord.isCorrect) {
+            canonicalBox.className = 'rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5 transition-all';
+            expBox.classList.remove('hidden');
+            expIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold bg-emerald-100 text-emerald-700';
+            expTitle.textContent = `Chính xác! Bạn đã ghi nhớ đúng thuật ngữ tiếng Trung.`;
+          } else {
+            canonicalBox.className = 'rounded-xl border border-rose-200 bg-rose-50/60 p-4 sm:p-5 transition-all';
+            expBox.classList.remove('hidden');
+            expIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold bg-rose-100 text-rose-700';
+            expTitle.textContent = fillRecord.revealed
+              ? `Đã hiển thị đáp án chuẩn`
+              : `Chưa chính xác (Bạn nhập: "${fillRecord.text}")`;
+          }
+          document.getElementById('exp-text').textContent = q.exp;
+        } else {
+          canonicalBox.classList.add('hidden');
+          expBox.classList.add('hidden');
+        }
+      } else {
+        // ---- MODE 1 & 3: MULTIPLE CHOICE ----
+        fillAreaEl.classList.add('hidden');
+        optionsListEl.classList.remove('hidden');
+
+        // Determine user answer & whether to reveal feedback
+        const userAns = state.mode === 'practice' ? state.practiceAnswers[q.id] : state.examAnswers[q.id];
+        const revealFeedback = (state.mode === 'practice' && !!userAns) || (state.mode === 'exam' && state.examSubmitted);
+
+        // Render Options
+        const optionsHtml = q.options.map(opt => {
+          const isSelected = userAns === opt.key;
+          const isCorrect = opt.key === q.ans;
+
+          let cardClass = 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/70';
+          let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+          let statusIcon = '';
+
+          if (revealFeedback) {
+            if (isCorrect) {
+              cardClass = 'border-emerald-500 bg-emerald-50/60 ring-1 ring-emerald-500';
+              badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+            } else if (isSelected && !isCorrect) {
+              cardClass = 'border-rose-500 bg-rose-50/60 ring-1 ring-rose-500';
+              badgeClass = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>';
+            } else {
+              cardClass = 'border-slate-200 bg-slate-50/40 opacity-75';
+            }
+          } else if (isSelected) {
+            cardClass = 'border-amber-500 bg-amber-50/60 ring-1 ring-amber-500';
+            badgeClass = 'bg-amber-500 text-white border-amber-500';
+          }
+
+          return `
+            <button onclick="selectOption('${opt.key}')"
+              class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-center justify-between gap-3 ${cardClass}">
+              <div class="flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 transition-colors ${badgeClass}">
+                  ${opt.key}
+                </span>
+                <div>
+                  <div class="cn-text text-base sm:text-lg font-medium text-slate-900 leading-snug">
+                    ${opt.cn}
+                  </div>
+                  ${showTrans ? `<div class="text-xs sm:text-sm text-slate-500 mt-1">${opt.vi}</div>` : ''}
+                </div>
+              </div>
+              <div class="shrink-0">${statusIcon}</div>
+            </button>
+          `;
+        }).join('');
+
+        optionsListEl.innerHTML = optionsHtml;
+
+        // Render Explanation Box
+        if (revealFeedback) {
+          expBox.classList.remove('hidden');
+          const isUserRight = userAns === q.ans;
+
+          if (!userAns) {
+            expIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold bg-amber-100 text-amber-700';
+            expTitle.textContent = `Chưa chọn đáp án — Đáp án đúng là ${q.ans}`;
+          } else if (isUserRight) {
+            expIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold bg-emerald-100 text-emerald-700';
+            expTitle.textContent = `Chính xác! Đáp án đúng là ${q.ans}`;
+          } else {
+            expIcon.className = 'w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold bg-rose-100 text-rose-700';
+            expTitle.textContent = `Chưa chính xác (Bạn chọn ${userAns}) — Đáp án đúng là ${q.ans}`;
+          }
+          document.getElementById('exp-text').textContent = q.exp;
+        } else {
+          expBox.classList.add('hidden');
+        }
+      }
+
+      // Update Nav Buttons
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      document.getElementById('btn-next').disabled = state.currentIndex === list.length - 1;
+      document.getElementById('q-progress-indicator').textContent = `${state.currentIndex + 1} / ${list.length}`;
+    }
+
+    function renderNavigatorAndStats() {
+      const list = state.filteredQuestions;
+      const grid = document.getElementById('navigator-grid');
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      const buttonsHtml = list.map((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        let btnStyle = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent';
+
+        if (state.mode === 'fill') {
+          const fillRec = state.fillAnswers[q.id];
+          if (fillRec) {
+            answered++;
+            if (fillRec.isCorrect) {
+              correct++;
+              btnStyle = 'bg-emerald-500 text-white border-emerald-600';
+            } else {
+              wrong++;
+              btnStyle = 'bg-rose-500 text-white border-rose-600';
+            }
+          }
+        } else {
+          const userAns = state.mode === 'practice' ? state.practiceAnswers[q.id] : state.examAnswers[q.id];
+          const reveal = (state.mode === 'practice' && !!userAns) || (state.mode === 'exam' && state.examSubmitted);
+
+          if (userAns) {
+            answered++;
+            if (reveal) {
+              if (userAns === q.ans) {
+                correct++;
+                btnStyle = 'bg-emerald-500 text-white border-emerald-600';
+              } else {
+                wrong++;
+                btnStyle = 'bg-rose-500 text-white border-rose-600';
+              }
+            } else {
+              btnStyle = 'bg-amber-400 text-slate-900 font-bold border-amber-500';
+            }
+          } else if (reveal) {
+            btnStyle = 'bg-slate-200 text-slate-500 border-slate-300';
+          }
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-slate-900 font-bold scale-105' : '';
+
+        return `
+          <button onclick="jumpToQuestion(${idx})"
+            title="Câu ${idx + 1} (Đề gốc: CĐ${q.topic} - Câu ${q.origNum})"
+            class="h-8 rounded-lg text-xs font-medium border transition-all flex items-center justify-center ${btnStyle} ${ringClass}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      grid.innerHTML = buttonsHtml;
+
+      document.getElementById('stat-total').textContent = list.length;
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-wrong').textContent = wrong;
+
+      if (state.mode === 'exam') {
+        document.getElementById('exam-answered-count').textContent = answered;
+        document.getElementById('exam-total-count').textContent = list.length;
+      }
+    }
+
+    function renderAll() {
+      renderTopicPills();
+      renderQuestion();
+      renderNavigatorAndStats();
+    }
+
+    // =========================================================================
+    // RESET MODAL HANDLERS
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      state.practiceAnswers = {};
+      state.fillAnswers = {};
+      state.wrongHistory = [];
+      state.examAnswers = {};
+      state.examSubmitted = false;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('cn_guoqing_quiz_v1');
+      closeResetModal();
+      if (state.activeTopic === 'wrong') {
+        state.activeTopic = 'all';
+      }
+      applyFilterAndOrder(true);
+      if (state.mode === 'exam') {
+        restartExam(false);
+      }
+      renderAll();
+    }
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateGlobalTransButton();
+      applyFilterAndOrder(true);
+      renderAll();
+    });
+  </script>
+</body>
+</html>
